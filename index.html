@@ -463,11 +463,11 @@ function renderTableHtml(list){
   const insane = difficulty === "insanity";
   const head = `<tr>
       <th>鬼魂</th>
+      <th>判别技巧</th>
       <th>特性 / 优势</th>
       <th>弱点</th>
       <th>移动速度</th>
       <th>猎杀阈值</th>
-      <th>判别技巧</th>
       <th>证据</th>
     </tr>`;
   const rows = list.map(g=>{
@@ -475,11 +475,11 @@ function renderTableHtml(list){
     const tags = (g.traits||[]).map(t=>`<span class="trait-tag">${TRAITS[t]}</span>`).join("");
     return `<tr>
       <td><div class="t-name"><div class="cn">${g.cn}${g.gf?'<span class="gf-tag">♀</span>':''}</div><div class="en">${g.en}</div></div></td>
+      <td class="t-tell${insane?' hl':''}">${g.tell}</td>
       <td class="t-txt">${g.strength}</td>
       <td class="t-txt">${g.weakness}</td>
       <td><div class="t-sp"><div class="v">${g.s}</div></div></td>
       <td><div class="t-th"><div class="v ${tc}">${g.t}</div></div><div class="t-tags">${tags}</div></td>
-      <td class="t-tell${insane?' hl':''}">${g.tell}</td>
       <td><div class="t-ev">${evPills(g.ev, g.forced)}</div></td>
     </tr>`;
   }).join("");

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>恐鬼症 Phasmophobia 全鬼魂攻略 · 30只 · 最新版</title>
+<style>
+  :root{
+    --bg:#07080c;
+    --bg2:#0d0f16;
+    --panel:#12151f;
+    --panel2:#181c29;
+    --line:#232839;
+    --line2:#2e3448;
+    --text:#e7eaf2;
+    --muted:#9aa2b5;
+    --accent:#3ee6c0;
+    --accent2:#7aa2ff;
+    --red:#ff5c6c;
+    --red2:#c22a3a;
+    --green:#3ee66a;
+    --purple:#a78bfa;
+    --cyan:#4fc8ff;
+    --yellow:#ffd166;
+    --pink:#ff7bd5;
+    --teal:#2ee6c8;
+    --shadow:0 8px 30px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI","Microsoft YaHei",system-ui,-apple-system,"PingFang SC",sans-serif;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(62,230,192,.10), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(122,162,255,.08), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    min-height:100vh;
+  }
+  .wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+
+  /* ===== Header ===== */
+  header{
+    position:relative;
+    padding:64px 0 40px;
+    text-align:center;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  header::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 1px, transparent 1px 3px);
+    pointer-events:none;
+  }
+  .tagline{color:var(--accent);letter-spacing:.35em;font-size:13px;text-transform:uppercase;margin-bottom:14px;font-weight:600}
+  h1{font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:.02em}
+  h1 .en{display:block;font-size:.42em;color:var(--muted);font-weight:500;letter-spacing:.18em;margin-top:6px}
+  .meta{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .meta .pill{
+    background:var(--panel);border:1px solid var(--line2);border-radius:999px;
+    padding:7px 16px;font-size:13px;color:var(--muted);
+  }
+  .meta .pill b{color:var(--text);font-weight:700}
+  .meta .pill.warn{border-color:rgba(255,92,108,.4);color:#ffb3ba}
+  .meta .pill.warn b{color:var(--red)}
+
+  /* ===== Intro ===== */
+  .intro{
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:22px 24px;margin:26px 0;box-shadow:var(--shadow);
+  }
+  .intro h2{font-size:18px;margin-bottom:10px;color:var(--accent)}
+  .intro p{color:var(--muted);font-size:14px}
+  .intro p + p{margin-top:8px}
+  .intro code{background:var(--panel2);padding:1px 7px;border-radius:6px;font-size:13px;color:var(--accent)}
+
+  /* ===== Evidence legend ===== */
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+  .legend .ev{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--panel);border:1px solid var(--line2);border-radius:8px;
+    padding:7px 12px;font-size:13px;color:var(--text);cursor:pointer;user-select:none;
+    transition:.15s;
+  }
+  .legend .ev:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
+  .ev.on{border-color:var(--accent);background:rgba(62,230,192,.08);color:var(--accent)}
+  .ev.on::after{content:"×";margin-left:2px;font-weight:700}
+
+  /* ===== Toolbar ===== */
+  .toolbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(7,8,12,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:14px 0;margin-bottom:24px;
+  }
+  .toolbar-inner{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .search{flex:1;min-width:220px;position:relative}
+  .search input{
+    width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:10px;
+    color:var(--text);padding:11px 14px 11px 40px;font-size:14px;outline:none;transition:.15s;
+  }
+  .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(62,230,192,.15)}
+  .search .ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px}
+  .toolbar select{
+    background:var(--panel);border:1px solid var(--line2);border-radius:10px;color:var(--text);
+    padding:11px 12px;font-size:14px;outline:none;cursor:pointer;
+  }
+  .btn{
+    background:var(--panel2);border:1px solid var(--line2);border-radius:10px;color:var(--text);
+    padding:11px 16px;font-size:14px;cursor:pointer;transition:.15s;white-space:nowrap;
+  }
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .count{color:var(--muted);font-size:14px;white-space:nowrap}
+  .count b{color:var(--accent);font-size:18px}
+
+  /* ===== Grid ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px;padding-bottom:40px}
+  .card{
+    background:linear-gradient(180deg,var(--panel),var(--bg2));
+    border:1px solid var(--line);border-radius:16px;padding:20px;
+    position:relative;overflow:hidden;transition:.18s;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--line2)}
+  .card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    opacity:0;transition:.2s;
+  }
+  .card:hover::before{opacity:1}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .card-name .cn{font-size:21px;font-weight:800;letter-spacing:.02em}
+  .card-name .en{font-size:13px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .speed-badge{
+    font-size:11px;font-weight:700;letter-spacing:.05em;border-radius:999px;
+    padding:4px 10px;white-space:nowrap;border:1px solid;
+  }
+  .speed-slow{color:#7de3ff;border-color:rgba(125,227,255,.4);background:rgba(125,227,255,.08)}
+  .speed-normal{color:#8ff0a8;border-color:rgba(143,240,168,.4);background:rgba(143,240,168,.08)}
+  .speed-fast{color:#ffd166;border-color:rgba(255,209,102,.4);background:rgba(255,209,102,.08)}
+  .speed-veryfast{color:#ff9d6b;border-color:rgba(255,157,107,.4);background:rgba(255,157,107,.08)}
+  .speed-extreme{color:#ff6b81;border-color:rgba(255,107,129,.4);background:rgba(255,107,129,.08)}
+  .speed-var{color:#c7a6ff;border-color:rgba(199,166,255,.4);background:rgba(199,166,255,.08)}
+
+  .evrow{display:flex;flex-wrap:wrap;gap:6px}
+  .ev-chip{font-size:12px;font-weight:600;border-radius:7px;padding:4px 9px;border:1px solid;letter-spacing:.01em}
+  .ev-forced{font-size:11px;color:var(--muted);border:1px dashed var(--line2);border-radius:7px;padding:4px 8px;display:inline-flex;align-items:center;gap:4px}
+
+  .stat{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .stat .k{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:5px}
+  .stat .v{font-size:14px;margin-top:3px;font-weight:600}
+  .stat.thresh .v{color:var(--red)}
+  .stat.thresh .v.low{color:var(--green)}
+  .stat.thresh .v.mid{color:var(--yellow)}
+  .stat.speed .v{color:var(--cyan)}
+
+  .block .k{font-size:12px;font-weight:700;letter-spacing:.05em;margin-bottom:3px;display:flex;align-items:center;gap:6px}
+  .block .txt{font-size:13.5px;color:var(--muted)}
+  .block.strength .k{color:var(--red)}
+  .block.weakness .k{color:var(--green)}
+  .block.tell .k{color:var(--accent)}
+
+  /* ===== Footer ===== */
+  footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:12.5px}
+  footer a{color:var(--accent);text-decoration:none}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0;font-size:15px}
+
+  @media(max-width:600px){
+    .grid{grid-template-columns:1fr}
+    header{padding:44px 0 30px}
+    .toolbar-inner{gap:8px}
+    .search{min-width:100%}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="tagline">Ghost Hunting Field Guide</div>
+    <h1>恐鬼症 · 全鬼魂攻略<span class="en">PHASMOPHOBIA — ALL GHOSTS REFERENCE</span></h1>
+    <div class="meta">
+      <span class="pill">鬼魂总数 <b>30</b> 只</span>
+      <span class="pill">证据类型 <b>7</b> 种</span>
+      <span class="pill warn">数据版本 <b>v0.18.0.0</b>（2026）</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h2>怎么用这份攻略</h2>
+    <p>每只鬼魂都有固定的 <b>3 项证据</b>（模仿者除外，它额外必出灵球）、一个<b>猎杀理智阈值</b>、一段<b>移动速度</b>以及独有的<b>特性 / 弱点</b>。在游戏中先确认 3 项证据锁定鬼魂；遇到「证据不足 / 无证据」时，则靠下方的「判别技巧」通过行为和速度来识别。</p>
+    <p>点击下方<b>证据图例</b>可筛选（多选 = 同时包含这些证据的鬼魂）；输入名字可搜索。阈值越高、速度越快的鬼魂越危险。<code>理智</code>：全队平均理智低于阈值时鬼魂才会开始猎杀。</p>
+  </section>
+
+  <section class="legend" id="legend"></section>
+
+  <section class="toolbar">
+    <div class="wrap toolbar-inner">
+      <div class="search">
+        <span class="ico">🔍</span>
+        <input id="search" type="text" placeholder="搜索鬼魂名称（中/英文）…">
+      </div>
+      <select id="sort">
+        <option value="default">默认排序</option>
+        <option value="name">按名称 A–Z</option>
+        <option value="threshold">按猎杀阈值（高→低）</option>
+        <option value="speed">按速度（快→慢）</option>
+      </select>
+      <button class="btn" id="reset">重置筛选</button>
+      <span class="count">匹配 <b id="count">30</b> 只</span>
+    </div>
+  </section>
+
+  <section class="grid" id="grid"></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>数据整理自 Phasmophobia 社区 Wiki 与 2025–2026 官方更新日志（v0.17 / v0.18），截至 2026 年 12 月。</p>
+    <p>新增鬼魂：Obambo · Dayan · Gallu（2025 冬季）｜Kormos · Aswang（v0.17 Alan Wake 联动）｜Deildegast（v0.18）。数值可能随后续补丁微调，以游戏内为准。</p>
+  </div>
+</footer>
+
+<script>
+/* ================= 证据 ================= */
+const EVIDENCE = {
+  emf:     { label:"EMF 5级",        color:"#ff5c6c" },
+  orb:     { label:"灵球",           color:"#3ee66a" },
+  writing: { label:"鬼魂笔迹",       color:"#a78bfa" },
+  freezing:{ label:"刺骨低温",       color:"#4fc8ff" },
+  box:     { label:"通灵盒",         color:"#ffd166" },
+  uv:      { label:"紫外线",         color:"#ff7bd5" },
+  dots:    { label:"D.O.T.S.",       color:"#2ee6c8" }
+};
+const EV_ORDER = ["emf","orb","writing","freezing","box","uv","dots"];
+
+/* ================= 鬼魂数据 ================= */
+/* t=阈值文本 ts=阈值排序值(取典型/最高) s=速度文本 ss=速度排序值(最大) forced=强制证据(噩梦难度) */
+const GHOSTS = [
+  {id:"spirit", en:"Spirit", cn:"幽灵", ev:["emf","box","writing"], ts:50, ss:2.8,
+   t:"50% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
+   strength:"用【圣木/熏香】熏过后，180 秒内无法发动猎杀（普通鬼仅 90 秒）。",
+   weakness:"除熏香时长外，几乎没有其他特殊能力。",
+   tell:"焚香后若 3 分钟内完全不猎杀，基本可锁定幽灵。"},
+  {id:"wraith", en:"Wraith", cn:"游魂", ev:["emf","box","dots"], ts:50, ss:2.8,
+   t:"50% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
+   strength:"可【传送】至随机玩家身边，传送点会留下 EMF 反应；从不踩盐。",
+   weakness:"盐对它有毒（会提高活动、削弱它）。",
+   tell:"盐上完全没有足迹、但鬼仍在移动/互动，且某处突然出现 EMF 2/5，即游魂。"},
+  {id:"phantom", en:"Phantom", cn:"幻影", ev:["box","uv","dots"], ts:50, ss:2.8,
+   t:"50% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
+   strength:"猎杀时【显形频率极低】（约每 5 秒只现身 1 秒）；鬼魂事件中直视它会快速掉理智。",
+   weakness:"被拍照会短暂消失（照片里没有鬼影，但结算仍计为“鬼魂”）。",
+   tell:"猎杀时长时间“只闻其声不见其形”，或拍照后鬼凭空消失，即幻影。"},
+  {id:"poltergeist", en:"Poltergeist", cn:"骚灵", ev:["box","uv","writing"], ts:50, ss:2.8,
+   t:"50% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
+   strength:"一次可同时抛掷多个物品，且每扔一次物品全队掉理智。",
+   weakness:"房间里没有可扔的物品时，几乎无法使用能力。",
+   tell:"多个物品同时被抛飞、理智随抛掷持续下降，即骚灵。"},
+  {id:"banshee", en:"Banshee", cn:"女妖", ev:["dots","orb","uv"], ts:50, ss:2.8,
+   t:"50%（其锁定目标的理智）", s:"1.7 m/s → 视线内约 2.8 m/s",
+   strength:"开局锁定一名玩家为目标，只追目标；更爱唱歌类鬼魂事件。",
+   weakness:"会发出独特【尖啸】，可被抛物面麦克风/录音器捕捉。",
+   tell:"用抛物面麦克风约 1/3 概率听到独特尖啸；多人时它会穿过其他玩家直奔目标。"},
+  {id:"jinn", en:"Jinn", cn:"巨灵", ev:["emf","uv","freezing"], ts:50, ss:2.8,
+   t:"50% 平均理智", s:"1.7 m/s；电闸开启且距目标 >3m 时固定 2.5 m/s",
+   strength:"电闸开启时，能对远处玩家以 2.5 m/s 冲刺，并一次性扣掉目标 25% 理智。",
+   weakness:"关闭电闸后无法使用冲刺能力（它自己不能直接关电闸）。",
+   tell:"电闸开、距离 >3m 被它看见时，速度锁定 2.5 m/s，即巨灵。"},
+  {id:"mare", en:"Mare", cn:"梦魇", ev:["writing","orb","box"], ts:60, ss:2.8,
+   t:"60%（黑暗中）/ 40%（房间亮灯时）", s:"1.7 m/s → 视线内约 2.8 m/s",
+   strength:"黑暗中更爱猎杀、阈值更高，且更常主动关灯。",
+   weakness:"无法开灯；房间亮灯时阈值降到 40%。",
+   tell:"会开灯的鬼绝不含梦魇；频繁关灯 + 黑暗里 60% 就猎杀，即梦魇。"},
+  {id:"revenant", en:"Revenant", cn:"还魂者", ev:["orb","writing","freezing"], ts:50, ss:3.0,
+   t:"50% 平均理智", s:"未发现玩家 1.0 m/s；发现后 3.0 m/s",
+   strength:"一旦看见/听到玩家，立即加速至 3.0 m/s 并保持到“最后已知位置”。",
+   weakness:"未发现目标时移动极慢（1.0 m/s）。",
+   tell:"猎杀时听到它先极慢、发现你后瞬间狂冲，即还魂者——别硬遛，快躲。"},
+  {id:"shade", en:"Shade", cn:"暗影", ev:["emf","writing","freezing"], ts:35, ss:2.8,
+   t:"35% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
+   strength:"几乎不主动表现；高理智时互动/事件极稀少。",
+   weakness:"房间内有玩家时不会发动猎杀；阈值仅 35%。",
+   tell:"阈值低得反常、整局几乎没动静、召唤阵常以黑影出现，即暗影。"},
+  {id:"demon", en:"Demon", cn:"恶魔", ev:["writing","uv","freezing"], ts:70, ss:2.8,
+   t:"70% 平均理智（能力可无视理智随时猎杀）", s:"1.7 m/s → 视线内约 2.8 m/s",
+   strength:"可随时发动猎杀（无视理智）；熏香对它只有 60 秒保护。",
+   weakness:"十字架作用范围扩大 50%。",
+   tell:"无诅咒物品时 70% 理智以上就猎杀，几乎必是恶魔——开局就铺十字架。"},
+  {id:"yurei", en:"Yurei", cn:"幽魂", ev:["orb","freezing","dots"], ts:50, ss:2.8,
+   t:"50% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
+   strength:"技能会猛摔房门，使附近玩家掉双倍理智。",
+   weakness:"被熏香后会被困在房间内 60 秒。",
+   tell:"频繁摔门 + 理智掉得特别快，即幽魂。"},
+  {id:"oni", en:"Oni", cn:"恶鬼", ev:["emf","freezing","dots"], ts:50, ss:2.8,
+   t:"50% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
+   strength:"人多时更活跃；鬼魂事件中更显形、更易见；事件中掉双倍理智。",
+   weakness:"由于更显形，反而更容易被看清。",
+   tell:"事件中很容易看清鬼脸，且绝不会出现“球状白雾”事件，即恶鬼。"},
+  {id:"yokai", en:"Yokai", cn:"妖怪", ev:["orb","box","dots"], ts:80, ss:2.8,
+   t:"80%（附近有人说话时）/ 50%", s:"1.7 m/s → 视线内约 2.8 m/s",
+   strength:"附近玩家说话会大幅提高猎杀阈值（可达 80%）。",
+   weakness:"听声/说话范围仅约 2 米，远处设备声音吸引不到它。",
+   tell:"对着它的房间大声说话时 80% 理智就猎杀，即妖怪——调查时保持安静。"},
+  {id:"hantu", en:"Hantu", cn:"寒鬼", ev:["orb","uv","freezing"], ts:50, ss:2.7, forced:"freezing",
+   t:"50% 平均理智", s:"暖房约 1.4 m/s → 冰点房约 2.7 m/s（无视线加速）",
+   strength:"房间越冷速度越快。",
+   weakness:"暖房更慢；电闸关闭时猎杀会口吐白气（呼吸可见）。",
+   tell:"断电时看它嘴里是否有白气，冷房变快、暖房变慢，即寒鬼。"},
+  {id:"goryo", en:"Goryo", cn:"御灵", ev:["emf","uv","dots"], ts:50, ss:2.8, forced:"dots",
+   t:"50% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
+   strength:"D.O.T.S. 投影只有【房间内无玩家】且通过摄像头才能看到。",
+   weakness:"很少离开偏好房间、很少远距离漫游。",
+   tell:"人待在房间外用摄像头看 D.O.T.S. 才能看到它，即御灵。"},
+  {id:"myling", en:"Myling", cn:"迈灵", ev:["emf","uv","writing"], ts:50, ss:2.8,
+   t:"50% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s（脚步声仅约 12 米）",
+   strength:"猎杀时脚步/声音更小、传播距离更短（约 12 米，普通鬼约 20 米）。",
+   weakness:"会产生更多可被麦克风捕捉的灵异声音。",
+   tell:"站到设备开始闪烁处（约 10 米）听：几乎听不到脚步却已靠近，即迈灵。"},
+  {id:"onryo", en:"Onryo", cn:"怨灵", ev:["orb","box","freezing"], ts:60, ss:2.8,
+   t:"60% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
+   strength:"会把火焰（蜡烛等）当作十字架；连续吹灭 3 支蜡烛后，可无视理智立即猎杀。",
+   weakness:"害怕火焰，会优先吹灭蜡烛。",
+   tell:"点蜡烛保护自己，若蜡烛被反复吹灭、吹灭第 3 支后立刻猎杀，即怨灵。"},
+  {id:"twins", en:"The Twins", cn:"双胞胎", ev:["emf","box","freezing"], ts:50, ss:2.8,
+   t:"50% 平均理智", s:"1.53 m/s（本体处）或 1.87 m/s（远处互动处）→ 视线约 2.8 m/s",
+   strength:"两只鬼可同时在不同位置互动，并造成“附近与远处同时活动”的假象。",
+   weakness:"猎杀速度每次随机在快/慢之间切换，可被察觉。",
+   tell:"同时出现近处+远处的互动；猎杀速度忽快忽慢，即双胞胎。"},
+  {id:"raiju", en:"Raiju", cn:"雷兽", ev:["emf","orb","dots"], ts:65, ss:2.5,
+   t:"65%（附近有通电电器时）/ 50%", s:"1.7 m/s；靠近通电电器约 2.5 m/s",
+   strength:"靠近已通电的电子设备时速度提升、阈值提高。",
+   weakness:"远离电器或关掉设备可削弱它。",
+   tell:"带通电器材溜它时 65% 就猎杀、且明显加速，即雷兽——先关电子设备。"},
+  {id:"obake", en:"Obake", cn:"幻妖", ev:["emf","orb","uv"], ts:50, ss:2.8, forced:"uv",
+   t:"50% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
+   strength:"留下的指纹会比普通鬼更少。",
+   weakness:"约 1/6 概率留下【六指手印】；猎杀时会瞬间变换鬼魂模型。",
+   tell:"紫外线照出六指手印，或猎杀中看到它“一帧变身”，即幻妖。"},
+  {id:"mimic", en:"The Mimic", cn:"模仿者", ev:["box","uv","freezing"], ts:null, ss:null, forced:"orb",
+   t:"取决于它当前模仿的鬼魂", s:"取决于它当前模仿的鬼魂",
+   strength:"可模仿任意鬼魂的速度、能力、事件与猎杀阈值。",
+   weakness:"除 3 项证据外，永远会额外出现【灵球】（无证据局也会出现）。",
+   tell:"3 项证据之外还总是能看到灵球（等于 4 证据），即模仿者。"},
+  {id:"moroi", en:"Moroi", cn:"莫洛伊", ev:["writing","freezing","box"], ts:50, ss:3.7, forced:"box",
+   t:"50% 平均理智", s:"约 1.5 m/s（≥45%）→ 约 2.3 m/s（<5%），视线可达约 3.7 m/s",
+   strength:"通灵盒回应/录音后会【诅咒】玩家，被动掉理智翻倍；全队理智越低它越快。",
+   weakness:"猎杀时被熏香会致盲约 7 秒（比普通鬼久）；理智药可解除诅咒。",
+   tell:"通灵盒回应后某队友理智掉得飞快 + 理智越低速度越快，即莫洛伊。"},
+  {id:"deogen", en:"Deogen", cn:"迪奥金", ev:["dots","writing","box"], ts:40, ss:3.0, forced:"box",
+   t:"40% 平均理智", s:"远处 3.0 m/s → 贴近后 0.4 m/s（无视线加速）",
+   strength:"猎杀时【永远知道】所有存活玩家的位置，无法靠躲藏甩开它。",
+   weakness:"接近目标时会迅速减速到近乎爬行。",
+   tell:"贴近 1 米内用通灵盒会听到沉重呼吸；猎杀时直奔你、近身却变慢，即迪奥金。"},
+  {id:"thaye", en:"Thaye", cn:"泰耶", ev:["orb","writing","dots"], ts:75, ss:2.75,
+   t:"75%（年轻）→ 15%（年老）", s:"2.75 m/s（年轻）→ 1.0 m/s（年老）",
+   strength:"年轻态又快又凶猛、阈值高达 75%。",
+   weakness:"有玩家在附近会持续“变老”，速度与阈值随年龄下降。",
+   tell:"开局极快、后期明显变慢，阈值从 75% 一路降到 15%，即泰耶。"},
+  {id:"obambo", en:"Obambo", cn:"奥班波", ev:["writing","uv","dots"], ts:65, ss:3.2,
+   t:"10%（平静态）/ 65%（狂暴态）", s:"约 1.445 m/s（平静）/ 1.955 m/s（狂暴，视线约 3.2 m/s）",
+   strength:"狂暴态阈值升至 65% 且速度更快。",
+   weakness:"平静态只在 10% 理智以下猎杀，且更慢。",
+   tell:"开门 1 分钟后进入狂暴、之后每 2 分钟切换一次状态；速度突变即奥班波。"},
+  {id:"dayan", en:"Dayan", cn:"达扬", ev:["emf","orb","box"], ts:65, ss:2.25,
+   t:"65%（10m 内有人移动）/ 45%（10m 内静止）/ 50%（无人）", s:"1.2 m/s（近处静止）/ 2.25 m/s（近处移动）/ 1.7 m/s",
+   strength:"10 米内有玩家移动时会加速并提高阈值。",
+   weakness:"10 米内有玩家静止不动时会减速并降低阈值。",
+   tell:"猎杀时近处玩家跑动它就快、站住不动它就慢，即达扬。"},
+  {id:"gallu", en:"Gallu", cn:"加鲁", ev:["emf","uv","box"], ts:60, ss:3.2,
+   t:"50%（常态）/ 60%（暴怒）/ 40%（虚弱）", s:"1.7 m/s（常态）/ 1.955 m/s（暴怒，视线约 3.2 m/s）/ 1.36 m/s（虚弱）",
+   strength:"十字架/熏香/盐会把它推入“暴怒”态，削弱防护装备效果。",
+   weakness:"暴怒态结束猎杀后会转入“虚弱”态，变慢、更吃防护。",
+   tell:"观察它对防护道具的反应——暴怒时更快且能直接跨过盐堆，即加鲁。"},
+  {id:"kormos", en:"Kormos", cn:"科尔莫斯", ev:["orb","box","uv"], ts:70, ss:3.7,
+   t:"50%（常态）/ 70%（在其房间内冲刺时）", s:"1.7 m/s；循脚步声约 2.2 m/s，叠加视线可达约 3.7 m/s",
+   strength:"能远距离听到脚步声（尤其冲刺），房间内有人冲刺会提高阈值。",
+   weakness:"猎杀时近乎失明，仅能看见约 5 米内移动的玩家。",
+   tell:"猎杀时站着不动、保持安静它就很难发现你；冲刺则会被它锁定。"},
+  {id:"aswang", en:"Aswang", cn:"阿斯旺", ev:["dots","freezing","writing"], ts:50, ss:2.53,
+   t:"50% 平均理智", s:"1.53 m/s 起步 → 约 8.7 秒加速到约 2.53 m/s",
+   strength:"视线内加速比其他鬼都快。",
+   weakness:"初始速度低于普通鬼；若追到躲在【官方衣柜/柜子】里的玩家会直接结束猎杀。",
+   tell:"听首次猎杀：起步慢、却异常快地提速；躲进衣柜会立刻终止猎杀，即阿斯旺。"},
+  {id:"deildegast", en:"Deildegast", cn:"戴尔德加斯特", ev:["emf","writing","dots"], ts:50, ss:3.0,
+   t:"50% 平均理智", s:"3.0 m/s 起步；每移动 1 个不同物品 -0.1 m/s，最低 0.4 m/s（无视线加速）",
+   strength:"每次猎杀都以 3.0 m/s 高速开局。",
+   weakness:"移动不同物品会逐次减速（每次 -0.1）；死去的队友也能帮忙移动物品。",
+   tell:"首次猎杀 3.0 极快且不因视线加速；移动多个物品后再猎杀明显变慢，即戴尔德加斯特。"}
+];
+
+/* ================= 渲染 ================= */
+const grid = document.getElementById("grid");
+const countEl = document.getElementById("count");
+const legendEl = document.getElementById("legend");
+let selected = new Set();
+let sortMode = "default";
+let query = "";
+
+function speedClass(ss){
+  if(ss == null) return "speed-var";
+  if(ss <= 1.2) return "speed-slow";
+  if(ss <= 1.7) return "speed-normal";
+  if(ss <= 2.2) return "speed-fast";
+  if(ss <= 2.8) return "speed-veryfast";
+  return "speed-extreme";
+}
+function speedLabel(ss){
+  if(ss == null) return "速度·变化";
+  if(ss <= 1.2) return "慢速";
+  if(ss <= 1.7) return "正常";
+  if(ss <= 2.2) return "较快";
+  if(ss <= 2.8) return "快";
+  return "极快";
+}
+
+function evChips(ev, forced){
+  let html = ev.map(k=>{
+    const e = EVIDENCE[k];
+    return `<span class="ev-chip" style="color:${e.color};border-color:${e.color}55;background:${e.color}14">${e.label}</span>`;
+  }).join("");
+  if(forced){
+    const e = EVIDENCE[forced];
+    html += `<span class="ev-forced">🔒 强制证据：${e.label}</span>`;
+  }
+  return html;
+}
+
+function thresholdColor(ts){
+  if(ts == null) return "mid";
+  if(ts <= 40) return "low";
+  if(ts <= 55) return "mid";
+  return ""; // high (default red)
+}
+
+function card(g){
+  const sc = speedClass(g.ss);
+  const tc = thresholdColor(g.ts);
+  return `
+  <article class="card" data-id="${g.id}">
+    <div class="card-top">
+      <div class="card-name">
+        <div class="cn">${g.cn}</div>
+        <div class="en">${g.en}</div>
+      </div>
+      <span class="speed-badge ${sc}">${speedLabel(g.ss)}</span>
+    </div>
+    <div class="evrow">${evChips(g.ev, g.forced)}</div>
+    <div class="stat thresh"><div class="k">🎯 猎杀阈值</div><div class="v ${tc}">${g.t}</div></div>
+    <div class="stat speed"><div class="k">⚡ 移动速度</div><div class="v">${g.s}</div></div>
+    <div class="block strength"><div class="k">🩸 特性 / 优势</div><div class="txt">${g.strength}</div></div>
+    <div class="block weakness"><div class="k">🛡 弱点</div><div class="txt">${g.weakness}</div></div>
+    <div class="block tell"><div class="k">🔎 判别技巧</div><div class="txt">${g.tell}</div></div>
+  </article>`;
+}
+
+function render(){
+  let list = GHOSTS.slice();
+
+  if(query){
+    const q = query.toLowerCase();
+    list = list.filter(g => g.cn.includes(q) || g.en.toLowerCase().includes(q));
+  }
+  if(selected.size){
+    list = list.filter(g => [...selected].every(k => g.ev.includes(k)));
+  }
+
+  if(sortMode === "name"){
+    list.sort((a,b)=>a.en.localeCompare(b.en));
+  } else if(sortMode === "threshold"){
+    list.sort((a,b)=>(b.ts ?? -1)-(a.ts ?? -1));
+  } else if(sortMode === "speed"){
+    list.sort((a,b)=>(b.ss ?? -1)-(a.ss ?? -1));
+  }
+
+  if(list.length === 0){
+    grid.innerHTML = `<div class="empty">😱 没有匹配的鬼魂，换个筛选条件试试。</div>`;
+  } else {
+    grid.innerHTML = list.map(card).join("");
+  }
+  countEl.textContent = list.length;
+}
+
+/* 图例 + 筛选 */
+function renderLegend(){
+  legendEl.innerHTML = EV_ORDER.map(k=>{
+    const e = EVIDENCE[k];
+    return `<span class="ev ${selected.has(k)?'on':''}" data-ev="${k}"><span class="dot" style="background:${e.color};color:${e.color}"></span>${e.label}</span>`;
+  }).join("");
+}
+legendEl.addEventListener("click", e=>{
+  const el = e.target.closest(".ev");
+  if(!el) return;
+  const k = el.dataset.ev;
+  selected.has(k) ? selected.delete(k) : selected.add(k);
+  renderLegend();
+  render();
+});
+
+document.getElementById("search").addEventListener("input", e=>{
+  query = e.target.value.trim();
+  render();
+});
+document.getElementById("sort").addEventListener("change", e=>{
+  sortMode = e.target.value;
+  render();
+});
+document.getElementById("reset").addEventListener("click", ()=>{
+  selected.clear();
+  query = "";
+  sortMode = "default";
+  document.getElementById("search").value = "";
+  document.getElementById("sort").value = "default";
+  renderLegend();
+  render();
+});
+
+renderLegend();
+render();
+</script>
+</body>
+</html>

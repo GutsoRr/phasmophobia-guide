@@ -52,14 +52,6 @@
   .diff-chip.on small{color:var(--accent)}
   .diff-note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
   .diff-note b{color:var(--yellow)}
-  .trait-sec{margin:16px 0 6px}
-  .trait-head{font-size:13px;color:var(--text);font-weight:700;margin-bottom:8px}
-  .trait-head span{font-weight:400;color:var(--muted);font-size:12px}
-  .trait-bar{display:flex;flex-wrap:wrap;gap:7px}
-  .trait-chip{background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:6px 11px;font-size:12.5px;color:var(--muted);cursor:pointer;user-select:none;transition:.15s}
-  .trait-chip:hover{border-color:var(--accent2);color:var(--text)}
-  .trait-chip.on{border-color:var(--accent2);background:rgba(59,111,214,.10);color:var(--accent2)}
-  .trait-chip.on::after{content:"×";margin-left:4px;font-weight:700}
   .toolbar{position:sticky;top:0;z-index:60;background:rgba(245,246,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:22px}
   .toolbar-inner{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
   .search{flex:1;min-width:220px;position:relative}
@@ -163,7 +155,7 @@
   <section class="intro">
     <h2>怎么用这份攻略</h2>
     <p>每只鬼魂都有固定的 <b>3 项证据</b>（拟魂除外，它额外必出灵球）、一个<b>猎杀理智阈值</b>、一段<b>移动速度</b>以及独有的<b>特性 / 弱点</b>。在游戏中先确认证据锁定鬼魂；遇到「证据不足 / 无证据」时，则靠下方的「行为特征」与「判别技巧」来识别。</p>
-    <p>上方可切换<b>难度</b>、<b>模型性别</b>，按<b>证据</b>或<b>行为特征</b>排除鬼魂（被排除的鬼会直接隐藏）；输入名字可搜索。表格中每个证据一列，<b>✓</b> 表示该鬼有此证据，<b>🔒</b> 表示强制证据。<b>女妖、达彦固定为女性模型</b>——看到男鬼可直接排除这两只。</p>
+    <p>上方可切换<b>难度</b>、<b>模型性别</b>，按<b>证据</b>排除鬼魂（被排除的鬼会直接隐藏）；输入名字可搜索。表格中每个证据一列，<b>✓</b> 表示该鬼有此证据，<b>🔒</b> 表示强制证据。<b>女妖、达彦固定为女性模型</b>——看到男鬼可直接排除这两只。</p>
   </section>
 
   <section class="diff-bar" id="diffBar"></section>
@@ -171,11 +163,6 @@
   <section class="diff-bar" id="genderBar"></section>
   <div class="diff-note" id="genderNote"></div>
   <section class="legend" id="legend"></section>
-
-  <section class="trait-sec">
-    <div class="trait-head">🔍 按行为特征排鬼 <span>（点选你观察到的特征，不含该特征的鬼会被排除；可多选，与证据筛选叠加）</span></div>
-    <div class="trait-bar" id="traitBar"></div>
-  </section>
 
   <section class="toolbar">
     <div class="wrap toolbar-inner">
@@ -394,7 +381,6 @@ const GHOSTS = [
 const grid = document.getElementById("grid");
 const countWrap = document.getElementById("countWrap");
 const legendEl = document.getElementById("legend");
-const traitBarEl = document.getElementById("traitBar");
 const diffBarEl = document.getElementById("diffBar");
 const diffNoteEl = document.getElementById("diffNote");
 const genderBarEl = document.getElementById("genderBar");
@@ -409,7 +395,6 @@ const DIFFICULTIES = [
   {id:"insanity", label:"疯狂", ev:1},
 ];
 let selected = new Set();
-let selectedTraits = new Set();
 let sortMode = "default";
 let query = "";
 let difficulty = "professional";
@@ -507,9 +492,6 @@ function render(){
   if(selected.size){
     list = list.filter(g => [...selected].every(k => g.ev.includes(k)));
   }
-  if(selectedTraits.size){
-    list = list.filter(g => [...selectedTraits].every(t => (g.traits||[]).includes(t)));
-  }
   if(gender === "male"){
     list = list.filter(g => !g.gf);
   }
@@ -555,19 +537,6 @@ legendEl.addEventListener("click", e=>{
   renderLegend();
   render();
 });
-function renderTraits(){
-  traitBarEl.innerHTML = Object.keys(TRAITS).map(k=>
-    `<span class="trait-chip ${selectedTraits.has(k)?'on':''}" data-trait="${k}">${TRAITS[k]}</span>`
-  ).join("");
-}
-traitBarEl.addEventListener("click", e=>{
-  const el = e.target.closest(".trait-chip");
-  if(!el) return;
-  const k = el.dataset.trait;
-  selectedTraits.has(k) ? selectedTraits.delete(k) : selectedTraits.add(k);
-  renderTraits();
-  render();
-});
 document.getElementById("search").addEventListener("input", e=>{
   query = e.target.value.trim();
   render();
@@ -578,13 +547,11 @@ document.getElementById("sort").addEventListener("change", e=>{
 });
 document.getElementById("reset").addEventListener("click", ()=>{
   selected.clear();
-  selectedTraits.clear();
   query = "";
   sortMode = "default";
   document.getElementById("search").value = "";
   document.getElementById("sort").value = "default";
   renderLegend();
-  renderTraits();
   render();
 });
 viewToggle.addEventListener("click", ()=>{
@@ -640,7 +607,6 @@ genderBarEl.addEventListener("click", e=>{
 renderDifficulty();
 renderGender();
 renderLegend();
-renderTraits();
 render();
 </script>
 </body>

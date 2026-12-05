@@ -169,6 +169,9 @@
   .block.strength .k{color:var(--red)}
   .block.weakness .k{color:var(--green)}
   .block.tell .k{color:var(--accent)}
+  .block.tell.hl{border:1px solid rgba(62,230,192,.45);border-radius:10px;padding:10px 12px;background:rgba(62,230,192,.06);box-shadow:0 0 0 1px rgba(62,230,192,.06),0 0 20px rgba(62,230,192,.10)}
+  .block.tell.hl .k{color:var(--accent);font-size:13px}
+  .block.tell.hl .txt{color:var(--text)}
 
   footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:12.5px}
   footer a{color:var(--accent);text-decoration:none}
@@ -459,6 +462,7 @@ function thresholdColor(ts){
 function card(g, excluded){
   const sc = speedClass(g.ss);
   const tc = thresholdColor(g.ts);
+  const insane = difficulty === "insanity";
   return `
   <article class="card${excluded ? ' excluded' : ''}" data-id="${g.id}">
     <div class="card-top">
@@ -473,7 +477,7 @@ function card(g, excluded){
     <div class="stat speed"><div class="k">⚡ 移动速度</div><div class="v">${g.s}</div></div>
     <div class="block strength"><div class="k">🩸 特性 / 优势</div><div class="txt">${g.strength}</div></div>
     <div class="block weakness"><div class="k">🛡 弱点</div><div class="txt">${g.weakness}</div></div>
-    <div class="block tell"><div class="k">🔎 判别技巧</div><div class="txt">${g.tell}</div></div>
+    <div class="block tell${insane ? ' hl' : ''}"><div class="k">🔎 ${insane ? '行为判据 · 疯狂主判据' : '判别技巧'}</div><div class="txt">${g.tell}</div></div>
   </article>`;
 }
 
@@ -554,7 +558,7 @@ function renderDifficulty(){
   if(maxEvidence === 2){
     diffNoteEl.innerHTML = `噩梦难度只能测得 <b>2</b> 项证据；每只鬼有 1 项 <b>强制证据</b>（卡片 🔒 标记）必然出现。点选已测到的证据，不含它的鬼会灰显「已排除」。`;
   } else if(maxEvidence === 1){
-    diffNoteEl.innerHTML = `疯狂难度只能测得 <b>1</b> 项证据，主要靠行为判别；<b>模仿者</b>的灵球仍会额外出现。`;
+    diffNoteEl.innerHTML = `疯狂难度只能测得 <b>1</b> 项证据，主要靠<b>行为判别</b>——下方每只鬼的「🔎 行为判据」已<b>高亮</b>，用它来区分剩下的候选；<b>模仿者</b>的灵球仍会额外出现。`;
   } else {
     diffNoteEl.innerHTML = `点选已测到的证据，不含该证据的鬼会灰显「已排除」，剩下的是候选。`;
   }

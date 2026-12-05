@@ -92,6 +92,7 @@
   .ev-box.on i{border-color:var(--c,#0e9e83);color:#fff;background:var(--c,#0e9e83)}
   .ev-box.on{color:var(--c,#0e9e83)}
   .ev-forced{font-size:11px;color:var(--muted);border:1px dashed var(--line2);border-radius:7px;padding:4px 8px;display:inline-flex;align-items:center;gap:4px}
+  .gf-tag{display:inline-block;font-size:10px;font-weight:700;color:#c22c88;border:1px solid rgba(194,44,136,.35);background:rgba(194,44,136,.08);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:middle}
   .trait-tags{display:flex;flex-wrap:wrap;gap:5px}
   .trait-tag{font-size:11px;color:#4a5bd0;border:1px solid rgba(76,91,208,.30);background:rgba(76,91,208,.07);border-radius:6px;padding:2px 7px}
   .stat{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
@@ -162,11 +163,13 @@
   <section class="intro">
     <h2>怎么用这份攻略</h2>
     <p>每只鬼魂都有固定的 <b>3 项证据</b>（拟魂除外，它额外必出灵球）、一个<b>猎杀理智阈值</b>、一段<b>移动速度</b>以及独有的<b>特性 / 弱点</b>。在游戏中先确认证据锁定鬼魂；遇到「证据不足 / 无证据」时，则靠下方的「行为特征」与「判别技巧」来识别。</p>
-    <p>上方可切换<b>难度</b>、按<b>证据</b>或<b>行为特征</b>排除鬼魂（被排除的鬼会直接隐藏）；输入名字可搜索（支持中/英文）。表格中每个证据一列，<b>✓</b> 表示该鬼有此证据，<b>🔒</b> 表示强制证据。阈值越高、速度越快越危险。</p>
+    <p>上方可切换<b>难度</b>、<b>模型性别</b>，按<b>证据</b>或<b>行为特征</b>排除鬼魂（被排除的鬼会直接隐藏）；输入名字可搜索。表格中每个证据一列，<b>✓</b> 表示该鬼有此证据，<b>🔒</b> 表示强制证据。<b>女妖、达彦固定为女性模型</b>——看到男鬼可直接排除这两只。</p>
   </section>
 
   <section class="diff-bar" id="diffBar"></section>
   <div class="diff-note" id="diffNote"></div>
+  <section class="diff-bar" id="genderBar"></section>
+  <div class="diff-note" id="genderNote"></div>
   <section class="legend" id="legend"></section>
 
   <section class="trait-sec">
@@ -235,7 +238,7 @@ const TRAITS = {
 
 /* ================= 鬼魂数据 ================= */
 const GHOSTS = [
-  {id:"spirit", en:"Spirit", cn:"幽灵", ev:["emf","box","writing"], ts:50, ss:2.8, traits:["smudge180"],
+  {id:"spirit", en:"Spirit", cn:"魂魄", ev:["emf","box","writing"], ts:50, ss:2.8, traits:["smudge180"],
    t:"50% 平均理智", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
    strength:"被【圣木/熏香】熏过后 180 秒内无法发动猎杀（普通鬼仅 90 秒），熏香压制时间异常持久；除此之外就是「标准模板」鬼，没有其他特技。",
    weakness:"除熏香时长外没有特殊能力，行为最接近教科书上的标准鬼。",
@@ -250,12 +253,12 @@ const GHOSTS = [
    strength:"猎杀中闪烁频率极低、几乎全程隐身；被拍照会立即消失且照片清晰无鬼影（但照片仍显示「鬼魂」）；猎杀时会把特定玩家的残影传送到你身边并产生 EMF 2 级信号，再回到鬼房。",
    weakness:"相机——拍照能让它当场「退场」。",
    tell:"拍照后鬼消失、照片无鬼影；猎杀时几乎不可见（闪烁极慢），即幻影。"},
-  {id:"poltergeist", en:"Poltergeist", cn:"骚灵", ev:["box","uv","writing"], ts:50, ss:2.8, traits:["multithrow","throwlight"],
+  {id:"poltergeist", en:"Poltergeist", cn:"捣蛋鬼", ev:["box","uv","writing"], ts:50, ss:2.8, traits:["multithrow","throwlight"],
    t:"50% 平均理智", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
    strength:"可一次性投掷大量物品（天女散花）；猎杀中投掷距离约 8 米（普通鬼 1–3 米）；猎杀时每 0.5 秒互动一次；开灯状态下也能扔东西。",
    weakness:"空房间里没有可扔物品时，能力几乎失效。",
-   tell:"房间物品「天女散花」、一次抛掷多件、开灯时仍被抛掷，即骚灵。"},
-  {id:"banshee", en:"Banshee", cn:"女妖", ev:["dots","orb","uv"], ts:50, ss:2.8, traits:["scream","targetlock"],
+   tell:"房间物品「天女散花」、一次抛掷多件、开灯时仍被抛掷，即捣蛋鬼。"},
+  {id:"banshee", en:"Banshee", cn:"女妖", ev:["dots","orb","uv"], ts:50, ss:2.8, traits:["scream","targetlock"], gf:true,
    t:"50%（其锁定目标的理智）", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
    strength:"锁定单一目标玩家攻击，直至其死亡才更换目标；猎杀只跟随该目标；收音器可听到特殊尖啸；技能会跟随目标所在楼层。",
    weakness:"尖啸可被抛物面麦克风/收音器捕捉。",
@@ -285,21 +288,21 @@ const GHOSTS = [
    strength:"猎杀阈值高达 70–80%（早猎）；圣木后仅 60 秒即可再次猎杀（普通 90 秒）；十字架范围 5 米（普通 3 米，+50%）；可无视理智强制猎杀。",
    weakness:"十字架对它的压制范围更大（反而更好防）。",
    tell:"理智还健康就猎杀、圣木后不到 90 秒就再次猎杀，即恶魔。"},
-  {id:"yurei", en:"Yurei", cn:"幽魂", ev:["orb","freezing","dots"], ts:50, ss:2.8, traits:["doublefixdoor","doorslam"],
+  {id:"yurei", en:"Yurei", cn:"幽灵", ev:["orb","freezing","dots"], ts:50, ss:2.8, traits:["doublefixdoor","doorslam"],
    t:"50% 平均理智", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
    strength:"双动门：快速完全开关门并伴随两次响声；会温柔关闭大门；被熏香后困在鬼房 60 秒；脚步声传播比普通鬼短（约 9–12 米）。",
    weakness:"被熏香后会被困在房间内 60 秒。",
-   tell:"门被快速完全开关、伴随两声；熏香后它被困房间，即幽魂。"},
+   tell:"门被快速完全开关、伴随两声；熏香后它被困房间，即幽灵。"},
   {id:"oni", en:"Oni", cn:"赤鬼", ev:["emf","freezing","dots"], ts:50, ss:2.8, traits:["nosmoke"],
    t:"50% 平均理智", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
    strength:"猎杀时闪烁极快、几乎全程实体可见；呼气无白雾；现身扣双倍理智（约 20 点）；多人时更活跃。",
    weakness:"更显形、更容易被看清。",
    tell:"猎杀全程几乎都能看见它、事件里无白雾、现身掉理智快，即赤鬼。"},
-  {id:"yokai", en:"Yokai", cn:"妖灵", ev:["orb","box","dots"], ts:80, ss:2.8, traits:["talkhunt"],
+  {id:"yokai", en:"Yokai", cn:"妖怪", ev:["orb","box","dots"], ts:80, ss:2.8, traits:["talkhunt"],
    t:"80%（附近有人说话时）/ 50%", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
    strength:"电器感知范围小（约 3 米）；近距离玩家说话时猎杀阈值升至 80%；不接收语音和电器吸引。",
    weakness:"听声范围小，远处设备声音吸引不到它。",
-   tell:"对着它的房间说话时就早猎（80%）、设备离远一点它就没反应，即妖灵。"},
+   tell:"对着它的房间说话时就早猎（80%）、设备离远一点它就没反应，即妖怪。"},
   {id:"hantu", en:"Hantu", cn:"寒魔", ev:["orb","uv","freezing"], ts:50, ss:2.7, forced:"freezing", traits:["tempospeed","coldbreath"],
    t:"50% 平均理智", s:"低温区最快 2.7 m/s / 温暖区最慢 1.4 m/s（无视野加速）",
    strength:"速度与温度有关：低温区最快 2.7 m/s、温暖区最慢 1.4 m/s；猎杀时口吐白气；不会开电闸、高概率关闸。",
@@ -320,16 +323,16 @@ const GHOSTS = [
    strength:"3 米内有火焰时不会猎杀；吹灭 3 根蜡烛可能强制猎杀；可一口气吹灭多根蜡烛。",
    weakness:"怕火，会优先吹灭火焰。",
    tell:"蜡烛被狂吹、3 根熄灭后立即猎杀，即怨灵。"},
-  {id:"twins", en:"The Twins", cn:"双胞胎", ev:["emf","box","freezing"], ts:50, ss:2.8, traits:["twins"],
+  {id:"twins", en:"The Twins", cn:"孪魂", ev:["emf","box","freezing"], ts:50, ss:2.8, traits:["twins"],
    t:"50% 平均理智", s:"1.53 m/s（本体处）或 1.87 m/s（远处互动处）→ 视野约 2.8 m/s",
    strength:"全图同时双互动；有两处互动点、速度不同；可在不同房间同时互动；猎杀速度每次随机快/慢。",
    weakness:"猎杀速度忽快忽慢，可被察觉区分。",
-   tell:"同时出现近处+远处的互动；猎杀速度忽快忽慢，即双胞胎。"},
-  {id:"raiju", en:"Raiju", cn:"雷魂", ev:["emf","orb","dots"], ts:65, ss:2.5, traits:["elecboost"],
+   tell:"同时出现近处+远处的互动；猎杀速度忽快忽慢，即孪魂。"},
+  {id:"raiju", en:"Raiju", cn:"雷兽", ev:["emf","orb","dots"], ts:65, ss:2.5, traits:["elecboost"],
    t:"65%（附近有通电电器时）/ 50%", s:"1.7 m/s；靠近通电电器约 2.5 m/s",
    strength:"靠近开启的电器时速度提升至 2.5 m/s（小/中/大图半径 6/8/10 米）；满电平时有速度加成；电子干扰范围 15 米。",
    weakness:"关掉电器可减速。",
-   tell:"靠近通电电器明显加速、关电器就减速，即雷魂。"},
+   tell:"靠近通电电器明显加速、关电器就减速，即雷兽。"},
   {id:"obake", en:"Obake", cn:"幻妖", ev:["emf","orb","uv"], ts:50, ss:2.8, forced:"uv", traits:["sixfinger","shapeshift"],
    t:"50% 平均理智", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
    strength:"猎杀时会变换形态；有几率留下六指手印、双指指纹、五指键盘印；门窗互动概率不留指纹。",
@@ -360,7 +363,7 @@ const GHOSTS = [
    strength:"开门 60 秒后进入激怒；之后每 2 分钟在冷静/激怒间切换（猎杀中也切）；冷静态高互动不猎杀、激怒态低互动猎杀频繁且更快；激怒态猎杀时长缩短 20%。",
    weakness:"冷静态只在 10% 理智以下猎杀，且更慢更易追踪。",
    tell:"速度与互动按两分钟节律突变，即奥班博。"},
-  {id:"dayan", en:"Dayan", cn:"达彦", ev:["emf","orb","box"], ts:60, ss:2.25, traits:["movespeed"],
+  {id:"dayan", en:"Dayan", cn:"达彦", ev:["emf","orb","box"], ts:60, ss:2.25, traits:["movespeed"], gf:true,
    t:"50%（基础）/ 60%（10m 内玩家移动时）", s:"1.2 m/s（静止）/ 2.25 m/s（移动）/ 1.7 m/s（基础）",
    strength:"10 米内最近玩家移动时加速至 2.25 m/s、阈值升至 60%；玩家静止则降至 1.2 m/s、阈值 50%；模型固定为女性。",
    weakness:"10 米内玩家静止不动时极慢。",
@@ -394,6 +397,8 @@ const legendEl = document.getElementById("legend");
 const traitBarEl = document.getElementById("traitBar");
 const diffBarEl = document.getElementById("diffBar");
 const diffNoteEl = document.getElementById("diffNote");
+const genderBarEl = document.getElementById("genderBar");
+const genderNoteEl = document.getElementById("genderNote");
 const tableWrap = document.getElementById("tableWrap");
 const viewToggle = document.getElementById("viewToggle");
 const DIFFICULTIES = [
@@ -410,6 +415,7 @@ let query = "";
 let difficulty = "professional";
 let maxEvidence = 3;
 let currentView = "table";
+let gender = "";
 
 function speedClass(ss){
   if(ss == null) return "speed-var";
@@ -458,7 +464,7 @@ function card(g){
   return `
   <article class="card" data-id="${g.id}">
     <div class="card-top">
-      <div class="card-name"><div class="cn">${g.cn}</div><div class="en">${g.en}</div></div>
+      <div class="card-name"><div class="cn">${g.cn}${g.gf?'<span class="gf-tag">♀ 固定女</span>':''}</div><div class="en">${g.en}</div></div>
       <span class="speed-badge ${sc}">${speedLabel(g.ss)}</span>
     </div>
     <div class="evrow">${evChips(g.ev)}</div>
@@ -481,7 +487,7 @@ function renderTableHtml(list){
     const tc = thresholdColor(g.ts);
     const tags = (g.traits||[]).map(t=>`<span class="trait-tag">${TRAITS[t]}</span>`).join("");
     return `<tr>
-      <td><div class="t-name"><div class="cn">${g.cn}</div><div class="en">${g.en}</div></div></td>
+      <td><div class="t-name"><div class="cn">${g.cn}${g.gf?'<span class="gf-tag">♀</span>':''}</div><div class="en">${g.en}</div></div></td>
       ${TABLE_EV.map(k=>evCell(g,k)).join("")}
       <td><div class="t-th"><div class="v ${tc}">${g.t}</div></div><div class="t-tags">${tags}</div></td>
       <td><div class="t-sp"><div class="v">${g.s}</div></div></td>
@@ -503,6 +509,9 @@ function render(){
   }
   if(selectedTraits.size){
     list = list.filter(g => [...selectedTraits].every(t => (g.traits||[]).includes(t)));
+  }
+  if(gender === "male"){
+    list = list.filter(g => !g.gf);
   }
   if(sortMode === "name"){
     list.sort((a,b)=>a.en.localeCompare(b.en));
@@ -607,7 +616,29 @@ diffBarEl.addEventListener("click", e=>{
   renderLegend();
   render();
 });
+function renderGender(){
+  const chips = [["male","男鬼"],["female","女鬼"]];
+  genderBarEl.innerHTML = `<span class="lbl">模型</span>` + chips.map(([id,label])=>
+    `<span class="diff-chip ${gender===id?'on':''}" data-gender="${id}">${label}</span>`
+  ).join("");
+  if(gender === "male"){
+    genderNoteEl.innerHTML = `已排除固定女鬼：<b>女妖</b>、<b>达彦</b>（它们只有女性模型，男鬼不可能是它们）。`;
+  } else if(gender === "female"){
+    genderNoteEl.innerHTML = `所有鬼魂都可能是女性模型，<b>无法据此排除</b>；但若看到<b>男鬼</b>，可直接排除女妖、达彦。`;
+  } else {
+    genderNoteEl.innerHTML = `女妖、达彦固定为女性模型；其他鬼男女模型随机。看到<b>男鬼</b>可排除女妖/达彦。`;
+  }
+}
+genderBarEl.addEventListener("click", e=>{
+  const el = e.target.closest(".diff-chip");
+  if(!el) return;
+  const id = el.dataset.gender;
+  gender = (gender === id) ? "" : id;
+  renderGender();
+  render();
+});
 renderDifficulty();
+renderGender();
 renderLegend();
 renderTraits();
 render();

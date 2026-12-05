@@ -105,7 +105,7 @@
 
   /* ===== 表格 ===== */
   .table-wrap{position:relative;max-height:82vh;overflow:auto;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:40px;background:var(--panel)}
-  table.ghost-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:1520px}
+  table.ghost-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:1180px}
   table.ghost-table th,table.ghost-table td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left}
   table.ghost-table thead th{position:sticky;top:0;z-index:3;background:var(--panel2);color:var(--muted);font-size:11.5px;letter-spacing:.04em;white-space:nowrap;border-bottom:1px solid var(--line2)}
   table.ghost-table th:first-child,table.ghost-table td:first-child{position:sticky;left:0;z-index:2;background:var(--panel)}
@@ -115,9 +115,8 @@
   table.ghost-table tbody tr:last-child td{border-bottom:none}
   .t-name .cn{font-size:15px;font-weight:800;color:var(--text);white-space:nowrap}
   .t-name .en{font-size:11px;color:var(--muted);letter-spacing:.04em}
-  .ev-cell{text-align:center;white-space:nowrap}
-  .ev-cell .ev-box{justify-content:center}
-  .ev-cell .ev-box i{width:18px;height:18px;font-size:10px}
+  .t-ev{display:flex;flex-wrap:wrap;gap:6px;min-width:200px}
+  .ev-pill{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:3px 9px;border:1px solid;white-space:nowrap}
   .t-th .v{color:var(--red);font-weight:600}
   .t-th .v.low{color:var(--green)}
   .t-th .v.mid{color:var(--yellow)}
@@ -155,7 +154,7 @@
   <section class="intro">
     <h2>怎么用这份攻略</h2>
     <p>每只鬼魂都有固定的 <b>3 项证据</b>（拟魂除外，它额外必出灵球）、一个<b>猎杀理智阈值</b>、一段<b>移动速度</b>以及独有的<b>特性 / 弱点</b>。在游戏中先确认证据锁定鬼魂；遇到「证据不足 / 无证据」时，则靠下方的「行为特征」与「判别技巧」来识别。</p>
-    <p>上方可切换<b>难度</b>、<b>模型性别</b>，按<b>证据</b>排除鬼魂（被排除的鬼会直接隐藏）；输入名字可搜索。表格中每个证据一列，<b>✓</b> 表示该鬼有此证据，<b>🔒</b> 表示强制证据。<b>女妖、达彦固定为女性模型</b>——看到男鬼可直接排除这两只。</p>
+    <p>上方可切换<b>难度</b>、<b>模型性别</b>，按<b>证据</b>排除鬼魂（被排除的鬼会直接隐藏）；输入名字可搜索。表格最后一列是每只鬼<b>专属的 3 项证据</b>（🔒 表示强制证据）。<b>女妖、达彦固定为女性模型</b>——看到男鬼可直接排除这两只。</p>
   </section>
 
   <section class="diff-bar" id="diffBar"></section>
@@ -424,13 +423,12 @@ function evChips(ev){
     return `<span class="ev-box on" style="--c:${e.color}"><i>✓</i>${e.label}</span>`;
   }).join("");
 }
-function evCell(g, k){
-  if(!g.ev.includes(k)) return `<td class="ev-cell"><span class="ev-box"><i></i></span></td>`;
-  const c = EVIDENCE[k].color;
-  if(g.forced === k){
-    return `<td class="ev-cell"><span class="ev-box on" style="--c:${c}" title="强制证据"><i>🔒</i></span></td>`;
-  }
-  return `<td class="ev-cell"><span class="ev-box on" style="--c:${c}" title="有此证据"><i>✓</i></span></td>`;
+function evPills(ev, forced){
+  return ev.map(k=>{
+    const e = EVIDENCE[k];
+    const lk = (forced === k) ? ' 🔒' : '';
+    return `<span class="ev-pill" style="color:${e.color};border-color:${e.color}66;background:${e.color}14">${e.label}${lk}</span>`;
+  }).join("");
 }
 function traitTags(traits){
   if(!traits || !traits.length) return "";
@@ -462,23 +460,24 @@ function card(g){
   </article>`;
 }
 function renderTableHtml(list){
-  const insane = difficulty === "insanity";
   const head = `<tr>
       <th>鬼魂</th>
-      ${TABLE_EV.map(k=>`<th>${EVIDENCE[k].label}</th>`).join("")}
-      <th>猎杀阈值</th><th>移动速度</th><th>特性 / 优势</th><th>弱点</th><th>判别技巧</th>
+      <th>特性 / 优势</th>
+      <th>弱点</th>
+      <th>移动速度</th>
+      <th>猎杀阈值</th>
+      <th>证据</th>
     </tr>`;
   const rows = list.map(g=>{
     const tc = thresholdColor(g.ts);
     const tags = (g.traits||[]).map(t=>`<span class="trait-tag">${TRAITS[t]}</span>`).join("");
     return `<tr>
       <td><div class="t-name"><div class="cn">${g.cn}${g.gf?'<span class="gf-tag">♀</span>':''}</div><div class="en">${g.en}</div></div></td>
-      ${TABLE_EV.map(k=>evCell(g,k)).join("")}
-      <td><div class="t-th"><div class="v ${tc}">${g.t}</div></div><div class="t-tags">${tags}</div></td>
-      <td><div class="t-sp"><div class="v">${g.s}</div></div></td>
       <td class="t-txt">${g.strength}</td>
       <td class="t-txt">${g.weakness}</td>
-      <td class="t-tell${insane?' hl':''}">${g.tell}</td>
+      <td><div class="t-sp"><div class="v">${g.s}</div></div></td>
+      <td><div class="t-th"><div class="v ${tc}">${g.t}</div></div><div class="t-tags">${tags}</div></td>
+      <td><div class="t-ev">${evPills(g.ev, g.forced)}</div></td>
     </tr>`;
   }).join("");
   return `<table class="ghost-table"><thead>${head}</thead><tbody>${rows}</tbody></table>`;

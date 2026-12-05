@@ -373,7 +373,7 @@ const GHOSTS = [
    t:"50% 平均理智", s:"3.0 m/s 起步；每移动 1 个不同物品 -0.1 m/s，最低 0.4 m/s（无视野加速）",
    strength:"每次猎杀都以 3.0 m/s 高速开局，是全游戏顶级猎杀速度之一。",
    weakness:"累计移动 26 个物品后速度衰减到 0.4 m/s；死去的队友也能帮忙移动物品。",
-   tell:"首猎 3.0 极快且不因视野加速；刻意留物「喂」它，扔满 26 个威胁归零。与奥班博同证据，靠行为区分。"}
+   tell:"首猎 3.0 m/s 极快且不因视野加速；刻意留物「喂」它，扔满 26 个威胁归零。它与奥班博共享「鬼魂笔迹+点阵」，但界灵第三项是 EMF5、奥班博是紫外线，可直接用证据区分，不必只靠行为。"}
 ];
 
 /* ================= 渲染 ================= */
@@ -460,12 +460,14 @@ function card(g){
   </article>`;
 }
 function renderTableHtml(list){
+  const insane = difficulty === "insanity";
   const head = `<tr>
       <th>鬼魂</th>
       <th>特性 / 优势</th>
       <th>弱点</th>
       <th>移动速度</th>
       <th>猎杀阈值</th>
+      <th>判别技巧</th>
       <th>证据</th>
     </tr>`;
   const rows = list.map(g=>{
@@ -477,6 +479,7 @@ function renderTableHtml(list){
       <td class="t-txt">${g.weakness}</td>
       <td><div class="t-sp"><div class="v">${g.s}</div></div></td>
       <td><div class="t-th"><div class="v ${tc}">${g.t}</div></div><div class="t-tags">${tags}</div></td>
+      <td class="t-tell${insane?' hl':''}">${g.tell}</td>
       <td><div class="t-ev">${evPills(g.ev, g.forced)}</div></td>
     </tr>`;
   }).join("");

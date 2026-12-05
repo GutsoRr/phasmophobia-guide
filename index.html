@@ -129,6 +129,17 @@
   footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:12.5px;background:#fff}
   footer a{color:var(--accent);text-decoration:none}
   .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0;font-size:15px}
+  .cursed-sec{margin:26px 0 40px}
+  .cursed-sec h2{font-size:20px;margin-bottom:6px;color:var(--text)}
+  .cursed-sec .sub{color:var(--muted);font-size:13px;margin-bottom:16px;line-height:1.6}
+  .cursed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+  .cursed-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+  .cursed-card h3{font-size:16px;color:var(--accent);margin-bottom:8px}
+  .cursed-card .use{font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.6;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+  .cursed-card ul{margin:0;padding-left:18px}
+  .cursed-card li{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:4px}
+  .cursed-card b{color:var(--text)}
+  .cursed-card .warn,.cursed-warn{color:var(--red);font-weight:600}
   @media(max-width:600px){
     .grid{grid-template-columns:1fr}
     header{padding:40px 0 28px}
@@ -183,6 +194,12 @@
 
   <section class="grid" id="grid" style="display:none"></section>
   <div class="table-wrap" id="tableWrap"></div>
+
+  <section class="cursed-sec">
+    <h2>🕯 诅咒之物（诅咒道具）</h2>
+    <p class="sub">使用诅咒道具会触发「诅咒猎杀」：猎杀时间延长 30 秒，可被完整的三级十字架阻挡（阻挡后该十字架损毁，本次及之后的猎杀都不能再用它阻挡）。以下整理自玩家攻略图文。</p>
+    <div class="cursed-grid" id="cursedGrid"></div>
+  </section>
 </main>
 
 <footer>
@@ -226,7 +243,7 @@ const TRAITS = {
 const GHOSTS = [
   {id:"spirit", en:"Spirit", cn:"魂魄", ev:["emf","box","writing"], ts:50, ss:2.8, traits:["smudge180"],
    t:"50% 平均理智", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
-   strength:"没有其他特性，是「标准模板」鬼；游戏默认的鬼魂就是魂魄。被【圣木/熏香】熏过后 180 秒内无法猎杀（普通鬼 90 秒、恶魔 60 秒）。",
+   strength:"没有模仿任何鬼特性的能力，是「标准模板」鬼；游戏默认的鬼魂就是魂魄。被【圣木/熏香】熏过后 180 秒内无法猎杀（普通鬼 90 秒、恶魔 60 秒）。若熏香后 180 秒内又猎杀可排除魂魄；但 180 秒后才猎杀不能 100% 说明是魂魄。",
    weakness:"除熏香时长异常长外没有特殊能力。",
    tell:"熏香后 3 分钟完全不猎杀，即魂魄；但其他鬼也可能长时间不猎杀，需结合证据。"},
   {id:"wraith", en:"Wraith", cn:"魅影", ev:["emf","box","dots"], ts:50, ss:2.8, traits:["nosalt","teleport"],
@@ -258,7 +275,7 @@ const GHOSTS = [
    t:"60%（鬼房关灯/损坏）/ 40%（鬼房开灯）", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
    strength:"爱关灯、会秒关灯，绝不会自己开灯。秒关灯不受电闸状态影响（电闸关闭/损坏也会触发，碎裂的灯泡不触发）；开灯时可能长时间游荡；更高概率触发灯泡碎裂事件来降低理智。",
    weakness:"灯——开着灯的区域对它就是安全区。",
-   tell:"灯被秒关、鬼房灯从不自动打开；开灯后无延迟瞬间关灯即「秒关灯」，可锁定梦魇。"},
+   tell:"鬼房灯从不自动打开、频繁炸灯；注意所有鬼都会秒关灯，要区分是梦魇能力还是普通互动。"},
   {id:"revenant", en:"Revenant", cn:"亡魂", ev:["orb","writing","freezing"], ts:50, ss:3.0, traits:["revspeed"],
    t:"50% 平均理智", s:"无目标 1.0 m/s；锁定后 3.0 m/s",
    strength:"检测不到玩家时以 1 m/s 缓慢巡逻；检测到玩家后瞬间加速到 3 m/s 追杀（冲到最后检测坐标，无视野加速）。丢失视野/电子信号后，到达最后坐标再于 2.7 秒内逐步降速；冲刺中被一级熏香致盲 2.7 秒内降速，二级及以上瞬间降速。",
@@ -271,7 +288,7 @@ const GHOSTS = [
    tell:"同房怎么挑衅都没动静、人走就闹；召唤时以黑影出现，即暗影。"},
   {id:"demon", en:"Demon", cn:"恶魔", ev:["writing","uv","freezing"], ts:75, ss:2.8, traits:["earlyhunt","smudge60","bigcross"],
    t:"70% 平均理智（能力可无视理智强制猎杀）", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
-   strength:"技能可无视理智强制猎杀（但部署时间不会猎杀；用诅咒道具会清空部署时间）。阈值 70% 就猎杀；猎杀冷却 20 秒（普通 25 秒）；熏香仅 60 秒（普通 90 秒、魂魄 180 秒）；十字架范围 +50%（5 米）。",
+   strength:"技能可无视理智、无视猎杀冷却强制猎杀（但部署时间不会猎，用诅咒道具会清空部署时间；能无视不代表一定早猎）。阈值 70% 就猎杀；猎杀冷却 20 秒（普通 25 秒）；熏香仅 60 秒（普通 90 秒、魂魄 180 秒）；十字架范围 1.5 倍（约 5 米）；发起猎杀会优先啃食距离更远的十字架。",
    weakness:"十字架对它的压制范围更大（反而更好防）。",
    tell:"高理智（70%+）就猎杀、熏香压制明显短，即恶魔。"},
   {id:"yurei", en:"Yurei", cn:"幽灵", ev:["orb","freezing","dots"], ts:50, ss:2.8, traits:["doublefixdoor","doorslam"],
@@ -281,7 +298,7 @@ const GHOSTS = [
    tell:"理智掉得飞快；门被匀速关闭、大门被动过，即幽灵。"},
   {id:"oni", en:"Oni", cn:"赤鬼", ev:["emf","freezing","dots"], ts:50, ss:2.8, traits:["nosmoke"],
    t:"50% 平均理智", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
-   strength:"不会出现「白雾哈气吓人」这类单独的灵异事件（但追人鬼魂事件产生的哈气仍会生效）。玩家在附近会变得非常活跃，喜欢多次互动同一物品、连续现身。现身时玩家撞到鬼会让它消失并扣 20% 理智。",
+   strength:"不会出现「白雾哈气」事件（一团白雾飞向玩家），只会以实体/黑影现身走近玩家哈气。玩家在附近会变得非常活跃，喜欢多次互动同一物品、连续现身；现身时玩家撞到鬼会让它消失并扣 20% 理智。",
    weakness:"更显形、更容易被看清。",
    tell:"人进鬼房就疯狂互动、事件里无白雾、撞鬼消失掉 20% 理智，即赤鬼。"},
   {id:"yokai", en:"Yokai", cn:"妖怪", ev:["orb","box","dots"], ts:80, ss:2.8, traits:["talkhunt"],
@@ -311,7 +328,7 @@ const GHOSTS = [
    tell:"蜡烛被狂吹、第 3 根灭后立即猎杀，即怨灵。"},
   {id:"twins", en:"The Twins", cn:"孪魂", ev:["emf","box","freezing"], ts:50, ss:2.8, traits:["twins"],
    t:"50% 平均理智", s:"1.53 m/s（本体处）或 1.87 m/s（远处互动处）→ 视野约 2.8 m/s",
-   strength:"主鬼互动会带动副鬼一起互动，因此会两地同时互动（两个运动传感器同时触发）；猎杀时也会传送（主鬼传向副鬼位置）。猎杀顺序：主魂先检查范围内十字架，再传送到副魂位置开猎——所以十字架放主魂位置有效、副魂位置无效。",
+   strength:"主鬼互动会带动副鬼一起互动，因此会两地同时互动（两个运动传感器同时触发）；猎杀时也会传送（主鬼传向副鬼位置）。猎杀顺序：主魂先检查范围内十字架，再传送到副魂位置开猎——所以十字架放主魂位置有效、副魂位置无效。副鬼移速比常速高 10%、主鬼低 10%；副鬼没有正常鬼特性（挡不住十字架、不影响区域温度、无法回应通灵盒）。",
    weakness:"猎杀速度忽快忽慢，可被察觉区分。",
    tell:"两地同时互动、猎杀地点与感应地点不符，即孪魂。"},
   {id:"raiju", en:"Raiju", cn:"雷曾", ev:["emf","orb","dots"], ts:65, ss:2.5, traits:["elecboost"],
@@ -341,7 +358,7 @@ const GHOSTS = [
    tell:"猎杀直奔你、贴脸极慢；通灵盒沉重呼吸，即雾影。限制证据必给通灵盒。"},
   {id:"thaye", en:"Thaye", cn:"刹耶", ev:["orb","writing","dots"], ts:75, ss:2.75, traits:["aging"],
    t:"初期 75%，每次老化 -6%，最低 15%", s:"2.75 m/s（年轻）→ 1.0 m/s（年老）",
-   strength:"有人进鬼房后会变得很活跃（之前较安静）；局内呆久了会越来越不活跃甚至不猎杀。年龄随事件变老，可用通灵版看年龄异常（有碎裂风险）。",
+   strength:"有人进鬼房后会变得很活跃（之前较安静）；局内呆久了会越来越不活跃甚至不猎杀。年龄随事件变老，每 120 秒判定一次；可用通灵板问年龄观察（有碎裂风险），但问出的年龄不代表当前速度。",
    weakness:"变老后明显变慢变弱。",
    tell:"开局极快、越拖越慢、越来越不活跃，即刹耶。"},
   {id:"obambo", en:"Obambo", cn:"奥班博", ev:["writing","uv","dots"], ts:65, ss:3.2, traits:["state2min"],
@@ -356,7 +373,7 @@ const GHOSTS = [
    tell:"近处玩家跑它就快、站住就慢；通灵盒为女声，即达彦。"},
   {id:"gallu", en:"Gallu", cn:"加鲁", ev:["emf","uv","box"], ts:60, ss:3.2, traits:["gearrage","hideevidence"],
    t:"普通 50% / 愤怒 60% / 虚弱 40%", s:"1.36 / 1.96 / 1.996 m/s（快-慢循环）",
-   strength:"愤怒时无法踩盐：踩过一个后愤怒状态不踩第二个。状态影响十字架范围：普通标准、愤怒 -2 米、虚弱 +1 米。激怒状态下踩盐/触发十字架会藏起一个证据一段时间（十字架被消耗约 2 米）；暴怒结束猎杀后转虚弱。",
+   strength:"愤怒时无法踩盐：踩过一个后愤怒状态不踩第二个。非猎杀时踩盐/啃十字架会藏起一个证据一段时间、并使十字架范围 -1 米；状态影响十字架范围：普通标准、愤怒 -2 米、虚弱 +1 米。熏香致盲：暴怒 4 秒、虚弱 5 秒；状态无法叠加。",
    weakness:"虚弱态变慢、更吃防护。",
    tell:"踩过一盐后不踩第二个、用防护后某个证据消失，即加鲁。"},
   {id:"kormos", en:"Kormos", cn:"盲灵", ev:["orb","box","uv"], ts:70, ss:3.7, traits:["blindhear"],
@@ -606,9 +623,79 @@ genderBarEl.addEventListener("click", e=>{
   renderGender();
   render();
 });
+/* ================= 诅咒之物 ================= */
+const CURSED = [
+  {name:"塔罗牌", use:"在调查区域内使用；猎杀期间抽牌全部失效（视为愚者）。共 10 张随机牌，效果可叠加。", items:[
+    "<b>太阳</b>：抽取者理智回复至 100%",
+    "<b>月亮</b>：抽取者理智扣除至 0%",
+    "<b>命运之轮</b>：红焰则 -25% 理智，绿焰则 +25% 理智",
+    "<b>塔</b>：强制鬼魂互动一次，并提升互动频率 20 秒",
+    "<b>隐者</b>：强制鬼魂传送回鬼房并受限 1 分钟（鬼事件/猎杀不受限）",
+    "<b>大祭司</b>：随机复活一名已死亡玩家（尸体处复活），猎杀中复活则本次不再被猎",
+    "<b>倒吊人</b>：抽取者立即死亡",
+    "<b>死亡</b>：强制鬼魂发动诅咒猎杀",
+    "<b>恶魔</b>：强制鬼魂触发鬼事件",
+    "<b>愚者</b>：无效果（猎杀期间所有牌都视为愚者）"
+  ]},
+  {name:"巫毒娃娃", use:"空手拿起，按右键与娃娃互动，随机将尖针刺入。", items:[
+    "扎到非心脏的针：-5% 理智，并强制鬼魂触发一次互动",
+    "扎到心脏的针：-10% 理智，并触发诅咒猎杀",
+    "玩家理智低于 5% 时互动：强制触发诅咒猎杀"
+  ]},
+  {name:"闹鬼魔镜", use:"空手拿起，右键启用/放下；使用期间可窥视鬼房视角，便于定位鬼魂。", items:[
+    "每次使用消耗使用者 20% 理智，之后以 7.5%/秒 持续扣除",
+    "理智为 0% 时使用：镜子碎裂并触发诅咒猎杀"
+  ]},
+  {name:"八音盒", use:"空手拿起；按 F 可放在地上，切换手持道具（Q/滚轮）会丢弃（仅能用一次）。", items:[
+    "播放时鬼魂会跟着哼唱，可借此锁定鬼魂位置",
+    "鬼魂靠近时会现身并走向八音盒，播放完关闭",
+    "<span class='cursed-warn'>诅咒猎杀</span>：鬼魂触碰手持者 / 播放中丢弃 / 鬼魂现身移动超 5 秒",
+    "普通猎杀：使用者理智 0% 或鬼魂自然猎杀"
+  ]},
+  {name:"通灵板", use:"空手拿起，右键开启；或丢在地上左键开启。", items:[
+    "「你在哪」-50% 理智，指认鬼房",
+    "「骨头在哪」-20% 理智，指认骨头房间",
+    "「你能回应所有人吗」-20% 理智，答 yes/no",
+    "「我疯了吗」-5% 理智，答 yes/maybe/no（maybe≈阈值上下）",
+    "「我失去理智了吗」-5% 理智，答 healthy>80 / good60-80 / average40-60 / bad20-40 / awful0-20",
+    "「躲猫猫」不扣理智，指针 5→0 后碎裂并发动诅咒猎杀",
+    "「你几岁」-5% 理智，指出年龄（刹耶会随衰老增加）",
+    "「你怎么死的」-5% 理智，回应死因",
+    "「再见」结束；理智不足时碎裂→诅咒猎杀；语音模式未说再见离开 5 米→碎裂→诅咒猎杀"
+  ]},
+  {name:"猴爪", use:"空手拿起，在调查区域内文本/语音许愿；除随机许愿外每愿望只能用一次（天气只能换一次）。", items:[
+    "使用次数：奖励倍数 0–1.99x 共 5 次 / 2–2.99x 共 4 次 / 3x+ 共 3 次",
+    "<b>希望见鬼</b>：鬼魂原地现身 5 秒并诅咒猎杀；代价本次猎杀视野被黑雾降低",
+    "<b>希望鬼活动</b>：互动概率翻倍；代价电闸损坏 + 大门锁 2 分钟",
+    "<b>希望困住鬼</b>：传回鬼房并停止活动；代价锁门 1 分钟，解锁后诅咒猎杀",
+    "<b>希望头脑清醒</b>：全员理智变为 50%；代价理智消耗×1.5 并强制换鬼房（御灵也会）",
+    "<b>希望平安</b>：解锁最近躲藏点；代价炸灯 + 猎杀期间无视距离探测",
+    "<b>我想离开</b>：解锁大门（含猎杀中）；代价移速 -5 秒 + 视野降低 5 秒",
+    "<b>希望复活队友</b>：随机复活死亡队友；代价许愿者 50% 概率死亡",
+    "<b>我渴望知识</b>：划掉一个当前鬼魂没有的证据；代价视野听力降低直至死亡或结束",
+    "<b>天气</b>：改变天气；代价视野黑雾致盲 + 理智 -25%（血月加成仍保留：鬼移速+25%、理智掉落+25%）"
+  ]},
+  {name:"召唤阵", use:"5 根蜡烛围成红色五角星，用打火机点燃使鬼魂在阵内现身（鬼事件）；暗影有概率以黑雾现身。", items:[
+    "鬼魂被困 5 秒后发动诅咒猎杀",
+    "每点燃一根蜡烛：阵附近所有玩家 -16% 理智",
+    "理智不足 10% 时点燃非最后一根蜡烛：该蜡烛自动熄灭",
+    "理智不足 10% 时点燃最后一根：鬼魂现身立即猎杀，不困 5 秒",
+    "猎杀中点燃全部蜡烛：鬼魂被传送到阵内继续猎杀，且时长延长至诅咒猎杀"
+  ]}
+];
+function renderCursed(){
+  const el = document.getElementById("cursedGrid");
+  if(!el) return;
+  el.innerHTML = CURSED.map(c=>`<div class="cursed-card">
+    <h3>${c.name}</h3>
+    <div class="use">${c.use}</div>
+    <ul>${c.items.map(x=>`<li>${x}</li>`).join("")}</ul>
+  </div>`).join("");
+}
 renderDifficulty();
 renderGender();
 renderLegend();
+renderCursed();
 render();
 </script>
 </body>

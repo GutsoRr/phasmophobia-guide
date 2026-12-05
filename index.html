@@ -110,6 +110,23 @@
   footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:12.5px}
   footer a{color:var(--accent);text-decoration:none}
   .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0;font-size:15px}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:40px}
+  table.ghost-table{width:100%;border-collapse:collapse;font-size:13px;min-width:1240px}
+  table.ghost-table thead th{background:var(--panel2);color:var(--muted);text-align:left;font-size:11.5px;letter-spacing:.05em;padding:12px;border-bottom:1px solid var(--line2);white-space:nowrap}
+  table.ghost-table tbody td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.ghost-table tbody tr:hover{background:rgba(122,162,255,.04)}
+  table.ghost-table tbody tr:last-child td{border-bottom:none}
+  .t-name .cn{font-size:15px;font-weight:800;color:var(--text);white-space:nowrap}
+  .t-name .en{font-size:11px;color:var(--muted);letter-spacing:.04em}
+  .t-ev{display:flex;flex-wrap:wrap;gap:4px;min-width:170px}
+  .t-th .v{color:var(--red);font-weight:600}
+  .t-th .v.low{color:var(--green)}
+  .t-th .v.mid{color:var(--yellow)}
+  .t-sp .v{color:var(--cyan);font-weight:600}
+  .t-txt{color:var(--muted);line-height:1.5;min-width:220px}
+  .t-tell{color:var(--muted);line-height:1.5;min-width:240px}
+  .t-tell.hl{color:var(--accent);font-weight:600}
+  .t-tags{display:flex;flex-wrap:wrap;gap:4px;min-width:150px}
   @media(max-width:600px){
     .grid{grid-template-columns:1fr}
     header{padding:44px 0 30px}
@@ -159,12 +176,14 @@
         <option value="threshold">按猎杀阈值（高→低）</option>
         <option value="speed">按速度（快→慢）</option>
       </select>
+      <button class="btn" id="viewToggle">视图：卡片</button>
       <button class="btn" id="reset">重置筛选</button>
       <span class="count" id="countWrap">候选 <b>30</b> 只</span>
     </div>
   </section>
 
   <section class="grid" id="grid"></section>
+  <div class="table-wrap" id="tableWrap" style="display:none"></div>
 </main>
 
 <footer>
@@ -396,6 +415,8 @@ const legendEl = document.getElementById("legend");
 const traitBarEl = document.getElementById("traitBar");
 const diffBarEl = document.getElementById("diffBar");
 const diffNoteEl = document.getElementById("diffNote");
+const tableWrap = document.getElementById("tableWrap");
+const viewToggle = document.getElementById("viewToggle");
 const DIFFICULTIES = [
   {id:"amateur", label:"业余", ev:3},
   {id:"intermediate", label:"中级", ev:3},
@@ -409,6 +430,7 @@ let sortMode = "default";
 let query = "";
 let difficulty = "professional";
 let maxEvidence = 3;
+let currentView = "table";
 
 function speedClass(ss){
   if(ss == null) return "speed-var";
@@ -469,6 +491,29 @@ function card(g){
     <div class="block tell${insane ? ' hl' : ''}"><div class="k">🔎 ${insane ? '行为判据 · 疯狂主判据' : '判别技巧'}</div><div class="txt">${g.tell}</div></div>
   </article>`;
 }
+function renderTableHtml(list){
+  const insane = difficulty === "insanity";
+  const rows = list.map(g=>{
+    const tc = thresholdColor(g.ts);
+    const tags = (g.traits||[]).map(t=>`<span class="trait-tag">${TRAITS[t]}</span>`).join("");
+    return `<tr>
+      <td><div class="t-name"><div class="cn">${g.cn}</div><div class="en">${g.en}</div></div></td>
+      <td><div class="t-ev">${evChips(g.ev, g.forced)}</div></td>
+      <td><div class="t-th"><div class="v ${tc}">${g.t}</div></div></td>
+      <td><div class="t-sp"><div class="v">${g.s}</div></div></td>
+      <td><div class="t-tags">${tags}</div></td>
+      <td class="t-txt">${g.strength}</td>
+      <td class="t-txt">${g.weakness}</td>
+      <td class="t-tell${insane?' hl':''}">${g.tell}</td>
+    </tr>`;
+  }).join("");
+  return `<table class="ghost-table">
+    <thead><tr>
+      <th>鬼魂</th><th>证据</th><th>猎杀阈值</th><th>移动速度</th><th>行为特征</th><th>特性 / 优势</th><th>弱点</th><th>判别技巧</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  </table>`;
+}
 function render(){
   let list = GHOSTS.slice();
   if(query){
@@ -488,10 +533,20 @@ function render(){
   } else if(sortMode === "speed"){
     list.sort((a,b)=>(b.ss ?? -1)-(a.ss ?? -1));
   }
-  if(list.length === 0){
-    grid.innerHTML = `<div class="empty">😱 没有匹配的鬼魂，换个筛选条件试试。</div>`;
+
+  const isEmpty = list.length === 0;
+  if(currentView === "table"){
+    grid.style.display = "none";
+    tableWrap.style.display = "block";
+    tableWrap.innerHTML = isEmpty
+      ? `<div class="empty">😱 没有匹配的鬼魂，换个筛选条件试试。</div>`
+      : renderTableHtml(list);
   } else {
-    grid.innerHTML = list.map(card).join("");
+    tableWrap.style.display = "none";
+    grid.style.display = "";
+    grid.innerHTML = isEmpty
+      ? `<div class="empty">😱 没有匹配的鬼魂，换个筛选条件试试。</div>`
+      : list.map(card).join("");
   }
   countWrap.innerHTML = `候选 <b>${list.length}</b> 只`;
 }
@@ -544,6 +599,11 @@ document.getElementById("reset").addEventListener("click", ()=>{
   document.getElementById("sort").value = "default";
   renderLegend();
   renderTraits();
+  render();
+});
+viewToggle.addEventListener("click", ()=>{
+  currentView = currentView === "table" ? "card" : "table";
+  viewToggle.textContent = currentView === "table" ? "视图：卡片" : "视图：表格";
   render();
 });
 function renderDifficulty(){

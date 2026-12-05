@@ -84,6 +84,16 @@
   .ev.on{border-color:var(--accent);background:rgba(62,230,192,.08);color:var(--accent)}
   .ev.on::after{content:"×";margin-left:2px;font-weight:700}
 
+  .diff-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 2px}
+  .diff-bar .lbl{font-size:13px;color:var(--muted);font-weight:600}
+  .diff-chip{background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:7px 15px;font-size:13px;color:var(--text);cursor:pointer;user-select:none;transition:.15s}
+  .diff-chip small{color:var(--muted);margin-left:2px}
+  .diff-chip:hover{border-color:var(--accent)}
+  .diff-chip.on{border-color:var(--accent);background:rgba(62,230,192,.10);color:var(--accent)}
+  .diff-chip.on small{color:var(--accent)}
+  .diff-note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  .diff-note b{color:var(--yellow)}
+
   .toolbar{
     position:sticky;top:0;z-index:50;
     background:rgba(7,8,12,.92);backdrop-filter:blur(10px);
@@ -124,6 +134,10 @@
     opacity:0;transition:.2s;
   }
   .card:hover::before{opacity:1}
+  .card.excluded{opacity:.45;filter:grayscale(.9);border-style:dashed}
+  .card.excluded::after{content:"已排除";position:absolute;bottom:12px;right:14px;font-size:11px;font-weight:700;color:#5a6172;letter-spacing:.06em;border:1px solid var(--line2);border-radius:6px;padding:2px 8px;background:rgba(0,0,0,.32)}
+  .card.excluded:hover{transform:none;border-color:var(--line)}
+  .card.excluded::before{display:none}
   .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
   .card-name .cn{font-size:21px;font-weight:800;letter-spacing:.02em}
   .card-name .en{font-size:13px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
@@ -188,6 +202,8 @@
     <p>点击下方<b>证据图例</b>可筛选（多选 = 同时包含这些证据的鬼魂）；输入名字可搜索（支持中/英文）。阈值越高、速度越快的鬼魂越危险。<code>理智</code>：全队平均理智低于阈值时鬼魂才会开始猎杀。鬼魂译名采用中文社区通行叫法。</p>
   </section>
 
+  <section class="diff-bar" id="diffBar"></section>
+  <div class="diff-note" id="diffNote"></div>
   <section class="legend" id="legend"></section>
 
   <section class="toolbar">
@@ -203,7 +219,7 @@
         <option value="speed">按速度（快→慢）</option>
       </select>
       <button class="btn" id="reset">重置筛选</button>
-      <span class="count">匹配 <b id="count">30</b> 只</span>
+      <span class="count" id="countWrap">候选 <b>30</b> · 排除 <b>0</b></span>
     </div>
   </section>
 
@@ -387,11 +403,22 @@ const GHOSTS = [
 
 /* ================= 渲染 ================= */
 const grid = document.getElementById("grid");
-const countEl = document.getElementById("count");
+const countWrap = document.getElementById("countWrap");
 const legendEl = document.getElementById("legend");
+const diffBarEl = document.getElementById("diffBar");
+const diffNoteEl = document.getElementById("diffNote");
+const DIFFICULTIES = [
+  {id:"amateur", label:"业余", ev:3},
+  {id:"intermediate", label:"中级", ev:3},
+  {id:"professional", label:"专业", ev:3},
+  {id:"nightmare", label:"噩梦", ev:2},
+  {id:"insanity", label:"疯狂", ev:1},
+];
 let selected = new Set();
 let sortMode = "default";
 let query = "";
+let difficulty = "professional";
+let maxEvidence = 3;
 
 function speedClass(ss){
   if(ss == null) return "speed-var";
@@ -429,11 +456,11 @@ function thresholdColor(ts){
   return "";
 }
 
-function card(g){
+function card(g, excluded){
   const sc = speedClass(g.ss);
   const tc = thresholdColor(g.ts);
   return `
-  <article class="card" data-id="${g.id}">
+  <article class="card${excluded ? ' excluded' : ''}" data-id="${g.id}">
     <div class="card-top">
       <div class="card-name">
         <div class="cn">${g.cn}</div>
@@ -457,8 +484,12 @@ function render(){
     const q = query.toLowerCase();
     list = list.filter(g => g.cn.includes(q) || g.en.toLowerCase().includes(q));
   }
+
+  const excludedIds = new Set();
   if(selected.size){
-    list = list.filter(g => [...selected].every(k => g.ev.includes(k)));
+    list.forEach(g=>{
+      if(![...selected].every(k => g.ev.includes(k))) excludedIds.add(g.id);
+    });
   }
 
   if(sortMode === "name"){
@@ -472,9 +503,10 @@ function render(){
   if(list.length === 0){
     grid.innerHTML = `<div class="empty">😱 没有匹配的鬼魂，换个筛选条件试试。</div>`;
   } else {
-    grid.innerHTML = list.map(card).join("");
+    grid.innerHTML = list.map(g => card(g, excludedIds.has(g.id))).join("");
   }
-  countEl.textContent = list.length;
+  const candidates = list.length - excludedIds.size;
+  countWrap.innerHTML = `候选 <b>${candidates}</b> · 排除 <b>${excludedIds.size}</b>`;
 }
 
 function renderLegend(){
@@ -487,7 +519,12 @@ legendEl.addEventListener("click", e=>{
   const el = e.target.closest(".ev");
   if(!el) return;
   const k = el.dataset.ev;
-  selected.has(k) ? selected.delete(k) : selected.add(k);
+  if(selected.has(k)){
+    selected.delete(k);
+  } else {
+    if(selected.size >= maxEvidence) return;
+    selected.add(k);
+  }
   renderLegend();
   render();
 });
@@ -510,6 +547,32 @@ document.getElementById("reset").addEventListener("click", ()=>{
   render();
 });
 
+function renderDifficulty(){
+  diffBarEl.innerHTML = `<span class="lbl">难度</span>` + DIFFICULTIES.map(d=>
+    `<span class="diff-chip ${d.id===difficulty?'on':''}" data-diff="${d.id}">${d.label}<small>·${d.ev}证据</small></span>`
+  ).join("");
+  if(maxEvidence === 2){
+    diffNoteEl.innerHTML = `噩梦难度只能测得 <b>2</b> 项证据；每只鬼有 1 项 <b>强制证据</b>（卡片 🔒 标记）必然出现。点选已测到的证据，不含它的鬼会灰显「已排除」。`;
+  } else if(maxEvidence === 1){
+    diffNoteEl.innerHTML = `疯狂难度只能测得 <b>1</b> 项证据，主要靠行为判别；<b>模仿者</b>的灵球仍会额外出现。`;
+  } else {
+    diffNoteEl.innerHTML = `点选已测到的证据，不含该证据的鬼会灰显「已排除」，剩下的是候选。`;
+  }
+}
+diffBarEl.addEventListener("click", e=>{
+  const el = e.target.closest(".diff-chip");
+  if(!el) return;
+  difficulty = el.dataset.diff;
+  maxEvidence = DIFFICULTIES.find(x=>x.id===difficulty).ev;
+  if(selected.size > maxEvidence){
+    selected = new Set([...selected].slice(0, maxEvidence));
+  }
+  renderDifficulty();
+  renderLegend();
+  render();
+});
+
+renderDifficulty();
 renderLegend();
 render();
 </script>

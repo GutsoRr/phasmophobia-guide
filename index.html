@@ -6,24 +6,11 @@
 <title>恐鬼症 Phasmophobia 全鬼魂攻略 · 30只 · 最新版</title>
 <style>
   :root{
-    --bg:#07080c;
-    --bg2:#0d0f16;
-    --panel:#12151f;
-    --panel2:#181c29;
-    --line:#232839;
-    --line2:#2e3448;
-    --text:#e7eaf2;
-    --muted:#9aa2b5;
-    --accent:#3ee6c0;
-    --accent2:#7aa2ff;
-    --red:#ff5c6c;
-    --green:#3ee66a;
-    --purple:#a78bfa;
-    --cyan:#4fc8ff;
-    --yellow:#ffd166;
-    --pink:#ff7bd5;
-    --teal:#2ee6c8;
-    --shadow:0 8px 30px rgba(0,0,0,.45);
+    --bg:#07080c; --bg2:#0d0f16; --panel:#12151f; --panel2:#181c29;
+    --line:#232839; --line2:#2e3448; --text:#e7eaf2; --muted:#9aa2b5;
+    --accent:#3ee6c0; --accent2:#7aa2ff; --red:#ff5c6c; --green:#3ee66a;
+    --purple:#a78bfa; --cyan:#4fc8ff; --yellow:#ffd166; --pink:#ff7bd5;
+    --teal:#2ee6c8; --shadow:0 8px 30px rgba(0,0,0,.45);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -33,57 +20,30 @@
       radial-gradient(1200px 600px at 50% -10%, rgba(62,230,192,.10), transparent 60%),
       radial-gradient(900px 500px at 100% 0%, rgba(122,162,255,.08), transparent 55%),
       var(--bg);
-    color:var(--text);
-    line-height:1.6;
-    min-height:100vh;
+    color:var(--text); line-height:1.6; min-height:100vh;
   }
   .wrap{max-width:1280px;margin:0 auto;padding:0 20px}
-
-  header{
-    position:relative;
-    padding:64px 0 40px;
-    text-align:center;
-    overflow:hidden;
-    border-bottom:1px solid var(--line);
-  }
-  header::after{
-    content:"";position:absolute;inset:0;
-    background:repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 1px, transparent 1px 3px);
-    pointer-events:none;
-  }
+  header{position:relative;padding:64px 0 40px;text-align:center;overflow:hidden;border-bottom:1px solid var(--line)}
+  header::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 1px, transparent 1px 3px);pointer-events:none}
   .tagline{color:var(--accent);letter-spacing:.35em;font-size:13px;text-transform:uppercase;margin-bottom:14px;font-weight:600}
   h1{font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:.02em}
   h1 .en{display:block;font-size:.42em;color:var(--muted);font-weight:500;letter-spacing:.18em;margin-top:6px}
   .meta{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-  .meta .pill{
-    background:var(--panel);border:1px solid var(--line2);border-radius:999px;
-    padding:7px 16px;font-size:13px;color:var(--muted);
-  }
+  .meta .pill{background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:7px 16px;font-size:13px;color:var(--muted)}
   .meta .pill b{color:var(--text);font-weight:700}
   .meta .pill.warn{border-color:rgba(255,92,108,.4);color:#ffb3ba}
   .meta .pill.warn b{color:var(--red)}
-
-  .intro{
-    background:var(--panel);border:1px solid var(--line);border-radius:16px;
-    padding:22px 24px;margin:26px 0;box-shadow:var(--shadow);
-  }
+  .intro{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:26px 0;box-shadow:var(--shadow)}
   .intro h2{font-size:18px;margin-bottom:10px;color:var(--accent)}
   .intro p{color:var(--muted);font-size:14px}
   .intro p + p{margin-top:8px}
   .intro code{background:var(--panel2);padding:1px 7px;border-radius:6px;font-size:13px;color:var(--accent)}
-
   .legend{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
-  .legend .ev{
-    display:inline-flex;align-items:center;gap:7px;
-    background:var(--panel);border:1px solid var(--line2);border-radius:8px;
-    padding:7px 12px;font-size:13px;color:var(--text);cursor:pointer;user-select:none;
-    transition:.15s;
-  }
+  .legend .ev{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;font-size:13px;color:var(--text);cursor:pointer;user-select:none;transition:.15s}
   .legend .ev:hover{border-color:var(--accent);transform:translateY(-1px)}
   .dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor}
   .ev.on{border-color:var(--accent);background:rgba(62,230,192,.08);color:var(--accent)}
   .ev.on::after{content:"×";margin-left:2px;font-weight:700}
-
   .diff-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 2px}
   .diff-bar .lbl{font-size:13px;color:var(--muted);font-weight:600}
   .diff-chip{background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:7px 15px;font-size:13px;color:var(--text);cursor:pointer;user-select:none;transition:.15s}
@@ -93,7 +53,6 @@
   .diff-chip.on small{color:var(--accent)}
   .diff-note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
   .diff-note b{color:var(--yellow)}
-
   .trait-sec{margin:16px 0 6px}
   .trait-head{font-size:13px;color:var(--text);font-weight:700;margin-bottom:8px}
   .trait-head span{font-weight:400;color:var(--muted);font-size:12px}
@@ -102,67 +61,37 @@
   .trait-chip:hover{border-color:var(--accent2);color:var(--text)}
   .trait-chip.on{border-color:var(--accent2);background:rgba(122,162,255,.10);color:var(--accent2)}
   .trait-chip.on::after{content:"×";margin-left:4px;font-weight:700}
-
-  .toolbar{
-    position:sticky;top:0;z-index:50;
-    background:rgba(7,8,12,.92);backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-    padding:14px 0;margin-bottom:24px;
-  }
+  .toolbar{position:sticky;top:0;z-index:50;background:rgba(7,8,12,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:24px}
   .toolbar-inner{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
   .search{flex:1;min-width:220px;position:relative}
-  .search input{
-    width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:10px;
-    color:var(--text);padding:11px 14px 11px 40px;font-size:14px;outline:none;transition:.15s;
-  }
+  .search input{width:100%;background:var(--panel);border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:11px 14px 11px 40px;font-size:14px;outline:none;transition:.15s}
   .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(62,230,192,.15)}
   .search .ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px}
-  .toolbar select{
-    background:var(--panel);border:1px solid var(--line2);border-radius:10px;color:var(--text);
-    padding:11px 12px;font-size:14px;outline:none;cursor:pointer;
-  }
-  .btn{
-    background:var(--panel2);border:1px solid var(--line2);border-radius:10px;color:var(--text);
-    padding:11px 16px;font-size:14px;cursor:pointer;transition:.15s;white-space:nowrap;
-  }
+  .toolbar select{background:var(--panel);border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:11px 12px;font-size:14px;outline:none;cursor:pointer}
+  .btn{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;color:var(--text);padding:11px 16px;font-size:14px;cursor:pointer;transition:.15s;white-space:nowrap}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .count{color:var(--muted);font-size:14px;white-space:nowrap}
   .count b{color:var(--accent);font-size:18px}
-
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px;padding-bottom:40px}
-  .card{
-    background:linear-gradient(180deg,var(--panel),var(--bg2));
-    border:1px solid var(--line);border-radius:16px;padding:20px;
-    position:relative;overflow:hidden;transition:.18s;box-shadow:var(--shadow);
-    display:flex;flex-direction:column;gap:12px;
-  }
+  .card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:16px;padding:20px;position:relative;overflow:hidden;transition:.18s;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
   .card:hover{transform:translateY(-3px);border-color:var(--line2)}
-  .card::before{
-    content:"";position:absolute;top:0;left:0;right:0;height:3px;
-    background:linear-gradient(90deg,var(--accent),var(--accent2));
-    opacity:0;transition:.2s;
-  }
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:.2s}
   .card:hover::before{opacity:1}
   .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
   .card-name .cn{font-size:21px;font-weight:800;letter-spacing:.02em}
   .card-name .en{font-size:13px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-  .speed-badge{
-    font-size:11px;font-weight:700;letter-spacing:.05em;border-radius:999px;
-    padding:4px 10px;white-space:nowrap;border:1px solid;
-  }
+  .speed-badge{font-size:11px;font-weight:700;letter-spacing:.05em;border-radius:999px;padding:4px 10px;white-space:nowrap;border:1px solid}
   .speed-slow{color:#7de3ff;border-color:rgba(125,227,255,.4);background:rgba(125,227,255,.08)}
   .speed-normal{color:#8ff0a8;border-color:rgba(143,240,168,.4);background:rgba(143,240,168,.08)}
   .speed-fast{color:#ffd166;border-color:rgba(255,209,102,.4);background:rgba(255,209,102,.08)}
   .speed-veryfast{color:#ff9d6b;border-color:rgba(255,157,107,.4);background:rgba(255,157,107,.08)}
   .speed-extreme{color:#ff6b81;border-color:rgba(255,107,129,.4);background:rgba(255,107,129,.08)}
   .speed-var{color:#c7a6ff;border-color:rgba(199,166,255,.4);background:rgba(199,166,255,.08)}
-
   .evrow{display:flex;flex-wrap:wrap;gap:6px}
   .ev-chip{font-size:12px;font-weight:600;border-radius:7px;padding:4px 9px;border:1px solid;letter-spacing:.01em}
   .ev-forced{font-size:11px;color:var(--muted);border:1px dashed var(--line2);border-radius:7px;padding:4px 8px;display:inline-flex;align-items:center;gap:4px}
   .trait-tags{display:flex;flex-wrap:wrap;gap:5px}
   .trait-tag{font-size:11px;color:#9fb3ff;border:1px solid rgba(122,162,255,.35);background:rgba(122,162,255,.08);border-radius:6px;padding:2px 7px}
-
   .stat{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
   .stat .k{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:5px}
   .stat .v{font-size:14px;margin-top:3px;font-weight:600}
@@ -170,7 +99,6 @@
   .stat.thresh .v.low{color:var(--green)}
   .stat.thresh .v.mid{color:var(--yellow)}
   .stat.speed .v{color:var(--cyan)}
-
   .block .k{font-size:12px;font-weight:700;letter-spacing:.05em;margin-bottom:3px;display:flex;align-items:center;gap:6px}
   .block .txt{font-size:13.5px;color:var(--muted)}
   .block.strength .k{color:var(--red)}
@@ -179,11 +107,9 @@
   .block.tell.hl{border:1px solid rgba(62,230,192,.45);border-radius:10px;padding:10px 12px;background:rgba(62,230,192,.06);box-shadow:0 0 0 1px rgba(62,230,192,.06),0 0 20px rgba(62,230,192,.10)}
   .block.tell.hl .k{color:var(--accent);font-size:13px}
   .block.tell.hl .txt{color:var(--text)}
-
   footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:12.5px}
   footer a{color:var(--accent);text-decoration:none}
   .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0;font-size:15px}
-
   @media(max-width:600px){
     .grid{grid-template-columns:1fr}
     header{padding:44px 0 30px}
@@ -209,7 +135,7 @@
   <section class="intro">
     <h2>怎么用这份攻略</h2>
     <p>每只鬼魂都有固定的 <b>3 项证据</b>（拟魂除外，它额外必出灵球）、一个<b>猎杀理智阈值</b>、一段<b>移动速度</b>以及独有的<b>特性 / 弱点</b>。在游戏中先确认证据锁定鬼魂；遇到「证据不足 / 无证据」时，则靠下方的「行为特征」与「判别技巧」来识别。</p>
-    <p>上方可切换<b>难度</b>、按<b>证据</b>或<b>行为特征</b>排除鬼魂（被排除的鬼会直接隐藏）；输入名字可搜索（支持中/英文）。阈值越高、速度越快的鬼魂越危险。<code>理智</code>：全队平均理智低于阈值时鬼魂才会开始猎杀。鬼魂译名采用中文社区通行叫法。</p>
+    <p>上方可切换<b>难度</b>、按<b>证据</b>或<b>行为特征</b>排除鬼魂（被排除的鬼会直接隐藏）；输入名字可搜索（支持中/英文）。<code>常速鬼</code>基础 1.7 m/s，视野内加速至约 2.8 m/s；阈值越高、速度越快的鬼魂越危险。鬼魂译名采用中文社区通行叫法。</p>
   </section>
 
   <section class="diff-bar" id="diffBar"></section>
@@ -243,7 +169,7 @@
 
 <footer>
   <div class="wrap">
-    <p>数据整理自 Phasmophobia 社区 Wiki 与 2025–2026 官方更新日志（v0.17 / v0.18），截至 2026 年 12 月。</p>
+    <p>数据整理自 Phasmophobia 社区 Wiki、玩家实测机制表与 2025–2026 官方更新日志（v0.17 / v0.18），截至 2026 年 12 月。</p>
     <p>新增鬼魂：奥班博 · 达彦 · 加鲁（2025 冬季）｜盲灵 · 阿斯旺（v0.17 Alan Wake 联动）｜界灵（v0.18）。数值可能随后续补丁微调，以游戏内为准。</p>
   </div>
 </footer>
@@ -263,8 +189,9 @@ const EV_ORDER = ["emf","orb","writing","freezing","box","uv","dots"];
 
 /* ================= 行为特征标签 ================= */
 const TRAITS = {
-  earlyhunt:   "70%即可猎杀",
+  earlyhunt:   "70–80%即可猎杀",
   smudge60:    "熏香仅60秒",
+  bigcross:    "十字架范围+50%",
   smudge180:   "熏香180秒",
   nohuntroom:  "同房不猎杀",
   hidestop:    "藏身即停猎",
@@ -292,171 +219,174 @@ const TRAITS = {
   targetlock:  "锁定单人",
   neverbreaker:"永不关电闸",
   neverlight:  "永不自己开灯",
+  doublefixdoor:"双动门/两次响",
   doorslam:    "摔门双倍理智",
   nosmoke:     "无烟雾显形",
   coldbreath:  "断电吐寒气",
   cameraonly:  "投影仅摄像头",
   nochange:    "不换鬼房",
   quietsteps:  "脚步仅12米",
+  heartbeat:   "心跳大于脚步",
   twins:       "远近同时互动",
   sixfinger:   "六指手印",
   shapeshift:  "猎杀换模型",
   fakorb:      "假灵球",
-  curse:       "诅咒双倍理智"
+  curse:       "诅咒双倍理智",
+  hideevidence:"激怒藏证据"
 };
 
 /* ================= 鬼魂数据 ================= */
 const GHOSTS = [
   {id:"spirit", en:"Spirit", cn:"幽灵", ev:["emf","box","writing"], ts:50, ss:2.8, traits:["smudge180"],
-   t:"50% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
-   strength:"用【圣木/熏香】熏过后，180 秒内无法发动猎杀（常规鬼仅 90 秒），熏香效果异常持久；此外它就是「普通鬼」的模板，再无其他特技。",
-   weakness:"除熏香时长外几乎没有特殊能力，行为最接近教科书上的标准鬼。",
-   tell:"焚香后 3 分钟内完全不猎杀、压制时间明显偏长，基本可锁定幽灵。"},
+   t:"50% 平均理智", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
+   strength:"被【圣木/熏香】熏过后 180 秒内无法发动猎杀（普通鬼仅 90 秒），熏香压制时间异常持久；除此之外就是「标准模板」鬼，没有其他特技。",
+   weakness:"除熏香时长外没有特殊能力，行为最接近教科书上的标准鬼。",
+   tell:"焚香后 3 分钟完全不猎杀、压制时间明显偏长，基本可锁定幽灵。"},
   {id:"wraith", en:"Wraith", cn:"魅影", ev:["emf","box","dots"], ts:50, ss:2.8, traits:["nosalt","teleport"],
-   t:"50% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
-   strength:"可【传送】至随机玩家身边，传送点会留下 EMF 反应（通常 2 级，高难度可能 5 级）；踩盐永远不留脚印（社区戏称「怕盐」）。",
-   weakness:"盐——它不产生踩盐脚印，盐面被扰动却无印是它的破绽。",
-   tell:"盐面被踩踏（扰动）却始终无脚印，或某处突然出现 EMF 却不见鬼影，即魅影。紫外采集要守门/开关，别依赖撒盐。"},
+   t:"50% 平均理智", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
+   strength:"踩盐永远不留脚印、盐面被扰动也无足迹；可制造 2/5 级 EMF 并【传送】至玩家身边（低理智下可能直接传送到玩家身边）。",
+   weakness:"盐——它不会在盐上留下脚印，这是它的破绽。",
+   tell:"撒盐后盐面被踩踏（扰动）却始终无脚印；某处突然出现 2/5 级 EMF 却不见鬼，即魅影。紫外采集要守门/开关，别依赖撒盐。"},
   {id:"phantom", en:"Phantom", cn:"幻影", ev:["box","uv","dots"], ts:50, ss:2.8, traits:["photovanish","slowblink"],
-   t:"50% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
-   strength:"猎杀闪烁周期 1–2 秒（常规鬼 0.3–1 秒），几乎全程可见；被拍照会立即显形并消失、照片里无鬼影；直视它的鬼事件时掉理智更快。",
+   t:"50% 平均理智", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
+   strength:"猎杀中闪烁频率极低、几乎全程隐身；被拍照会立即消失且照片清晰无鬼影（但照片仍显示「鬼魂」）；猎杀时会把特定玩家的残影传送到你身边并产生 EMF 2 级信号，再回到鬼房；直视它会大幅掉理智。",
    weakness:"相机——拍照能让它当场「退场」。",
-   tell:"拍照后鬼消失且照片回放空无一物；猎杀时可见时间明显更长、几乎不隐身，即幻影。"},
+   tell:"拍照后鬼消失、照片无鬼影；猎杀时几乎不可见（闪烁极慢），即幻影。"},
   {id:"poltergeist", en:"Poltergeist", cn:"骚灵", ev:["box","uv","writing"], ts:50, ss:2.8, traits:["multithrow","throwlight"],
-   t:"50% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
-   strength:"可同时投掷多个物品；猎杀中每 0.5 秒必投一件（常规鬼约 50% 概率）；投掷距离为常规两倍；开灯状态下也能扔东西；每次投掷附带理智打击。",
+   t:"50% 平均理智", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
+   strength:"可一次性投掷大量物品（天女散花）；猎杀中投掷距离约 8 米（普通鬼 1–3 米）；猎杀时每 0.5 秒互动一次；互动频率极高，开灯状态下也能扔东西。",
    weakness:"空房间里没有可扔物品时，能力几乎失效。",
-   tell:"房间物品「连环起飞」、开灯时仍被抛掷，即骚灵。猎杀中它身边像有物品风暴。"},
+   tell:"房间物品「天女散花」、一次抛掷多件、开灯时仍被抛掷，即骚灵。"},
   {id:"banshee", en:"Banshee", cn:"女妖", ev:["dots","orb","uv"], ts:50, ss:2.8, traits:["scream","targetlock"],
-   t:"50%（其锁定目标的理智）", s:"1.7 m/s → 视线内约 2.8 m/s",
-   strength:"锁定单一目标玩家，猎杀按「目标本人理智」而非全队平均判定；约 33% 概率在收音器发出超自然尖啸；模型恒为女性；会向目标方向游荡。",
+   t:"50%（其锁定目标的理智）", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
+   strength:"锁定单一目标玩家攻击，直至其死亡才更换目标；猎杀只跟随该目标；收音器可听到特殊尖啸；技能会跟随目标所在楼层。",
    weakness:"尖啸可被抛物面麦克风/收音器捕捉。",
-   tell:"同一队友反复成为猎杀目标；收音器录到独特尖啸（区别于鬼婴的常规声响）。"},
+   tell:"同一队友反复成为猎杀目标；收音器录到独特尖啸（区别于鬼婴的常规声响），即女妖。"},
   {id:"jinn", en:"Jinn", cn:"巨灵", ev:["emf","uv","freezing"], ts:50, ss:2.8, traits:["jinnrush","neverbreaker"],
-   t:"50% 平均理智", s:"1.7 m/s；电闸开启且距目标 >3m 时固定 2.5 m/s",
-   strength:"电闸开启且视线内 3 米外时固定 2.5 m/s 冲刺；使用能力时一次扣掉附近（同房/3 米内）玩家 25% 理智，并在电闸处留 EMF；永不关闭电闸。",
+   t:"50% 平均理智", s:"常速 1.7 m/s；电闸开启且距目标 >3m 时固定 2.5 m/s",
+   strength:"电闸开启时，3 米外冲刺速度 2.5 m/s；靠近玩家 3 米内恢复正常速度；永不关闭电闸；非猎杀时使用技能扣除 25% 理智并在电闸处留下 2/5 级 EMF。",
    weakness:"断电后无法使用加速能力。",
-   tell:"供电正常时远距离追击快、断电恢复常规速度——与寒魔互为镜像（寒魔断电提速、巨灵供电提速）。"},
+   tell:"电闸开时远距离被追很快、靠近 3 米内变慢；电闸永远不关，即巨灵。与寒魔互为镜像（寒魔断电提速、巨灵供电提速）。"},
   {id:"mare", en:"Mare", cn:"梦魇", ev:["writing","orb","box"], ts:60, ss:2.8, traits:["neverlight"],
-   t:"60%（黑暗中）/ 40%（房间亮灯时）", s:"1.7 m/s → 视线内约 2.8 m/s",
-   strength:"黑暗中阈值 60%、亮灯 40%；永远不会自己开灯，却乐于关灯、更常在黑暗里发起猎杀。",
+   t:"60%（黑暗中）/ 40%（房间亮灯时）", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
+   strength:"永远不会主动开灯；会秒关玩家打开的灯（包括电视、电脑）；黑暗中阈值 60%、亮灯 40%。",
    weakness:"灯——开着灯的区域对它就是安全区。",
    tell:"灯被反复关掉、鬼房间的灯从不被它自己打开；同理智下黑暗区更易触发猎杀，即梦魇。"},
   {id:"revenant", en:"Revenant", cn:"亡魂", ev:["orb","writing","freezing"], ts:50, ss:3.0, traits:["revspeed"],
-   t:"50% 平均理智", s:"未锁定 1.0 m/s；锁定后 3.0 m/s",
-   strength:"游荡时移动极慢（1.0 m/s），一旦看见/听到玩家锁定目标，立即加速至 3.0 m/s 并保持到「最后已知位置」。",
+   t:"50% 平均理智", s:"无目标 1.0 m/s；锁定后 3.0 m/s",
+   strength:"无目标时移动极慢 1.0 m/s；一旦看到玩家或感知电器后瞬间飙至 3.0 m/s 并保持到「最后已知位置」；感知范围内速度线性。",
    weakness:"转向与绕障碍的表现差，直线快、拐弯慢。",
-   tell:"「慢吞吞游荡 → 锁定后急加速」的两段式速度节奏。被追时绕结构跑「之」字，别走长直廊。"},
+   tell:"「慢吞吞游荡 → 看到人飙车」的两段式速度节奏。被追时绕结构跑「之」字，别走长直廊。"},
   {id:"shade", en:"Shade", cn:"暗影", ev:["emf","writing","freezing"], ts:35, ss:2.8, traits:["nohuntroom"],
-   t:"35% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
-   strength:"与玩家同处一室时拒绝猎杀；高理智时互动/事件极稀少；理智越低才越活跃。",
+   t:"35% 平均理智", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
+   strength:"有人在鬼房时互动极少；多人时几乎不猎杀；使用技能时以一团黑雾形态出现；理智越低才越活跃。",
    weakness:"阈值仅 35%，非常被动。",
-   tell:"鬼房里怎么挑衅都不动手、人一离开就开始闹——确认暗影后跟着它走反而安全。"},
-  {id:"demon", en:"Demon", cn:"恶魔", ev:["writing","uv","freezing"], ts:70, ss:2.8, traits:["earlyhunt","smudge60"],
-   t:"70% 平均理智（能力可无视理智随时猎杀）", s:"1.7 m/s → 视线内约 2.8 m/s",
-   strength:"70% 理智即可猎杀，能力可无视理智随时猎杀；熏香仅压制 60 秒（常规 90 秒）；猎杀冷却仅 20 秒（常规 25 秒）；十字架作用半径 +50%。",
+   tell:"鬼房里怎么挑衅都不互动、人一离开就开始闹；召唤时以黑雾出现，即暗影。"},
+  {id:"demon", en:"Demon", cn:"恶魔", ev:["writing","uv","freezing"], ts:75, ss:2.8, traits:["earlyhunt","smudge60","bigcross"],
+   t:"70–80% 平均理智（能力可无视理智随时猎杀）", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
+   strength:"猎杀阈值高达 70–80%（早猎）；圣木后仅 60 秒即可再次猎杀（普通 90 秒）；十字架范围 5 米（普通 3 米，+50%）；可无视理智强制猎杀。",
    weakness:"十字架对它的压制范围更大（反而更好防）。",
-   tell:"理智还健康却遭猎杀、熏香压制时间明显偏短，几乎必是恶魔——开局就铺高档十字架。"},
-  {id:"yurei", en:"Yurei", cn:"幽魂", ev:["orb","freezing","dots"], ts:50, ss:2.8, traits:["doorslam"],
-   t:"50% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
-   strength:"技能会猛摔房门（完全关闭），使附近玩家掉双倍理智。",
-   weakness:"被熏香后被困在房间内 60 秒。",
-   tell:"频繁摔门 + 理智掉得特别快，即幽魂。"},
+   tell:"理智还健康就猎杀、圣木后不到 90 秒就再次猎杀，即恶魔——开局就铺高档十字架。"},
+  {id:"yurei", en:"Yurei", cn:"幽魂", ev:["orb","freezing","dots"], ts:50, ss:2.8, traits:["doublefixdoor","doorslam"],
+   t:"50% 平均理智", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
+   strength:"双动门：快速完全开关门并伴随两次响声；会温柔关闭大门；被熏香后困在鬼房 60 秒；脚步声传播比普通鬼短（约 9–12 米）。",
+   weakness:"被熏香后会被困在房间内 60 秒（相对好利用）。",
+   tell:"门被快速完全开关、伴随两声；熏香后它被困房间，即幽魂。"},
   {id:"oni", en:"Oni", cn:"赤鬼", ev:["emf","freezing","dots"], ts:50, ss:2.8, traits:["nosmoke"],
-   t:"50% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
-   strength:"人多时更活跃；鬼事件消耗 20% 理智（常规 10%）；会进行「无烟雾形态」的显形；猎杀中可见时间更长；绝不会出现「球状白雾」事件。",
+   t:"50% 平均理智", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
+   strength:"猎杀时闪烁极快、几乎全程实体可见；呼气无白雾；现身扣双倍理智（约 20 点）；多人时更活跃；不会出现「球状白雾」事件。",
    weakness:"更显形、更容易被看清。",
-   tell:"事件频繁且每次掉理智肉疼、鬼的形象清晰无烟雾缠绕，即赤鬼。"},
+   tell:"猎杀全程几乎都能看见它、事件里无白雾、现身掉理智快，即赤鬼。"},
   {id:"yokai", en:"Yokai", cn:"妖灵", ev:["orb","box","dots"], ts:80, ss:2.8, traits:["talkhunt"],
-   t:"80%（附近有人说话时）/ 50%", s:"1.7 m/s → 视线内约 2.8 m/s",
-   strength:"附近玩家说话会大幅提高猎杀阈值（可达 80%）；听声/说话范围仅约 2 米。",
+   t:"80%（附近有人说话时）/ 50%", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
+   strength:"电器感知范围小（约 3 米）；近距离玩家说话时猎杀阈值升至 80%；不接收语音和电器吸引。",
    weakness:"听声范围小，远处设备声音吸引不到它。",
-   tell:"对着它的房间大声说话时 80% 理智就猎杀，即妖灵——调查时保持安静。"},
+   tell:"对着它的房间说话时就早猎（80%）、设备离远一点它就没反应，即妖灵——调查时保持安静。"},
   {id:"hantu", en:"Hantu", cn:"寒魔", ev:["orb","uv","freezing"], ts:50, ss:2.7, forced:"freezing", traits:["tempospeed","coldbreath"],
-   t:"50% 平均理智", s:">15°C 约 1.4 m/s → <0°C 约 2.7 m/s（无视线加速）",
-   strength:"速度完全由房间温度决定；永不打开电闸，关电闸概率为常规两倍；断电猎杀时口吐寒气（呼吸可见）。",
+   t:"50% 平均理智", s:"低温区最快 2.7 m/s / 温暖区最慢 1.4 m/s（无视野加速）",
+   strength:"速度与温度有关：低温区最快 2.7 m/s、温暖区最慢 1.4 m/s（鬼的行为会使房间降温）；猎杀时口吐白气；不会开电闸、高概率关闸。",
    weakness:"高温房变慢，保持供电/升温可压制它。",
-   tell:"速度随电闸开关明显变化（开电闸变慢、关电闸变快）；断电时看它嘴里是否有白气，即寒魔。"},
+   tell:"断电时看它嘴里有没有白气；冷房变快、暖房变慢，即寒魔。"},
   {id:"goryo", en:"Goryo", cn:"御灵", ev:["emf","uv","dots"], ts:50, ss:2.8, forced:"dots", traits:["cameraonly","nochange"],
-   t:"50% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
-   strength:"D.O.T.S. 投影只能通过摄像机看到；房间内有玩家时拒绝互动；永不更换鬼房间。",
+   t:"50% 平均理智", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
+   strength:"喜爱现身；D.O.T.S. 投影只能通过摄像机看到（且鬼房无人时）；永远不会换鬼房；极少游荡出门，可测量周围房间是否降温来判断。",
    weakness:"活动范围固定、很少远距离漫游。",
-   tell:"人在房间盯半天没动静、回卡车看监控却看到投影——「人机分离」即御灵。"},
-  {id:"myling", en:"Myling", cn:"鬼婴", ev:["emf","uv","writing"], ts:50, ss:2.8, traits:["quietsteps"],
-   t:"50% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s（脚步仅约 12 米）",
-   strength:"猎杀脚步/声音仅在约 12 米内可闻（常规鬼约 20 米），远处杀你几乎无声。",
+   tell:"肉眼看不到点阵、回卡车看监控却能看到投影；鬼房始终不变，即御灵。"},
+  {id:"myling", en:"Myling", cn:"鬼婴", ev:["emf","uv","writing"], ts:50, ss:2.8, traits:["quietsteps","heartbeat"],
+   t:"50% 平均理智", s:"常速 1.7 m/s → 视野内约 2.8 m/s（脚步仅约 12 米）",
+   strength:"猎杀时脚步声极轻；心跳声往往大于脚步声；收音器仍能收到超自然声音。",
    weakness:"收音器里灵异声音更频繁。",
-   tell:"「肉耳无声 + 收音器有声」组合；声音突然出现时它已到近前，即鬼婴。"},
+   tell:"肉耳听不到脚步却已到近前、心跳声明显、收音器有声，即鬼婴。"},
   {id:"onryo", en:"Onryo", cn:"怨灵", ev:["orb","box","freezing"], ts:60, ss:2.8, traits:["candlehunt"],
-   t:"60% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
-   strength:"把火焰当作十字架；吹灭 3 处火焰后尝试猎杀；20 秒内同一处火焰可被吹灭两次；吹灭第 3 支蜡烛后可无视理智立即猎杀。",
+   t:"60% 平均理智", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
+   strength:"3 米内有火焰时不会猎杀；吹灭 3 根蜡烛可能强制猎杀；可一口气吹灭多根蜡烛。",
    weakness:"怕火，会优先吹灭火焰。",
-   tell:"蜡烛/壁炉火焰无故熄灭、同处反复熄灭 + 60% 上下猎杀，即怨灵。点蜡烛有牵制作用但别依赖。"},
+   tell:"蜡烛被狂吹、3 根熄灭后立即猎杀，即怨灵。点蜡烛有牵制作用但别依赖。"},
   {id:"twins", en:"The Twins", cn:"双胞胎", ev:["emf","box","freezing"], ts:50, ss:2.8, traits:["twins"],
-   t:"50% 平均理智", s:"1.53 m/s（本体处）或 1.87 m/s（远处互动处）→ 视线约 2.8 m/s",
-   strength:"两只鬼可同时在不同位置互动，造成「附近与远处同时活动」的假象。",
-   weakness:"猎杀速度每次随机在快/慢之间切换，可被察觉。",
+   t:"50% 平均理智", s:"1.53 m/s（本体处）或 1.87 m/s（远处互动处）→ 视野约 2.8 m/s",
+   strength:"全图同时双互动；有两处互动点、速度不同；可在不同房间同时互动；猎杀速度每次随机快/慢。",
+   weakness:"猎杀速度忽快忽慢，可被察觉区分。",
    tell:"同时出现近处+远处的互动；猎杀速度忽快忽慢，即双胞胎。"},
   {id:"raiju", en:"Raiju", cn:"雷魂", ev:["emf","orb","dots"], ts:65, ss:2.5, traits:["elecboost"],
    t:"65%（附近有通电电器时）/ 50%", s:"1.7 m/s；靠近通电电器约 2.5 m/s",
-   strength:"靠近开启的电器提速至 2.5 m/s（小/中/大图半径 6/8/10 米）；电子干扰半径 15 米（常规 10 米）。",
+   strength:"靠近开启的电器时速度提升至 2.5 m/s（小/中/大图半径 6/8/10 米）；满电平时有速度加成；电子干扰范围更大（15 米）；无电器时与普通鬼相似。",
    weakness:"关掉电器可减速。",
-   tell:"靠近通电电器明显提速、远离恢复；设备在离鬼房很远就开始干扰，即雷魂。猎杀中顺手关灯断电。"},
+   tell:"靠近通电电器明显加速、关电器就减速，即雷魂。猎杀中顺手关灯断电。"},
   {id:"obake", en:"Obake", cn:"幻妖", ev:["emf","orb","uv"], ts:50, ss:2.8, forced:"uv", traits:["sixfinger","shapeshift"],
-   t:"50% 平均理智", s:"1.7 m/s → 视线内约 2.8 m/s",
-   strength:"猎杀闪烁约 6.67% 概率变换模型（每场至少一次）；约 16.7% 概率留六指手印；使既有指纹持续时间减半；约 25% 概率隐匿证据（少留指纹）。",
+   t:"50% 平均理智", s:"常速 1.7 m/s → 视野内约 2.8 m/s",
+   strength:"猎杀时会变换形态；有几率留下六指手印、双指指纹、五指键盘印；门窗互动概率不留指纹。",
    weakness:"六指手印、换模型是身份铁证。",
-   tell:"队友对鬼外观描述对不上；紫外照出六指手印；指纹消失过快，即幻妖。测紫外要快、多测几次。"},
+   tell:"照出六指手印；猎杀中一帧变身；有时不留指纹——即幻妖。测紫外要快、多测几次。"},
   {id:"mimic", en:"The Mimic", cn:"拟魂", ev:["box","uv","freezing"], ts:null, ss:null, forced:"orb", traits:["fakorb"],
    t:"取决于它当前模仿的鬼魂", s:"取决于它当前模仿的鬼魂",
-   strength:"3 项证据之外伪造「假灵球」；可模仿任意鬼魂的速度、能力、事件与猎杀阈值（但证据固定不变）。",
+   strength:"必给灵球（但这是伪证）；每 5–30 秒或每隔一段时间模仿一种鬼的特征；可模仿六指指纹、3 m/s 速度等具体表现。",
    weakness:"假灵球是它唯一固定的破绽。",
-   tell:"测到灵球、但按灵球查表怎么都对不上另外两条证据，先怀疑拟魂；其行为忽快忽慢、无法稳定复现。"},
+   tell:"灵球是假证据、行为不断切换鬼种——即拟魂。测到灵球但按表对不上另两条证据，先怀疑它。"},
   {id:"moroi", en:"Moroi", cn:"魔洛伊", ev:["writing","freezing","box"], ts:50, ss:3.7, forced:"box", traits:["curse"],
-   t:"50% 平均理智", s:"约 1.5 m/s（≥45%）→ 约 2.25 m/s（趋零），视线可达约 3.7 m/s",
-   strength:"猎速随全队平均理智降低而加快；被诅咒（通灵盒回应/录音）的玩家理智流失翻倍且开灯无效；熏香致盲约 7 秒。",
+   t:"50% 平均理智", s:"约 1.5 m/s（≥45%）→ 约 2.25 m/s（趋零），视野可达约 3.7 m/s",
+   strength:"猎杀速度随全队平均理智降低而加快（最快约 3.7 m/s）；被诅咒（通灵盒回应）的玩家理智流失翻倍；通灵盒回应后玩家理智被动翻倍；熏香致盲约 7 秒。",
    weakness:"熏香致盲更久；理智药可解除诅咒。",
-   tell:"队伍理智异常快速下滑、开灯也止不住；越到局末越快——即魔洛伊。尽快测证撤离，别拖延。"},
+   tell:"理智越低它越快、被诅咒者掉理智翻倍，即魔洛伊。尽快测证撤离，别拖延。"},
   {id:"deogen", en:"Deogen", cn:"雾影", ev:["dots","writing","box"], ts:40, ss:3.0, forced:"box", traits:["knowsall","heavybreath"],
-   t:"40% 平均理智", s:"远处 3.0 m/s → 贴脸骤降至 0.4 m/s（无视线加速）",
-   strength:"始终知晓玩家位置，躲藏完全无效；远距离 3.0 m/s 极快；1 米内通灵盒约 1/3 概率以沉重呼吸回应。",
+   t:"40% 平均理智", s:"远 3.0 m/s → 贴脸骤降至 0.4 m/s（无视野加速）",
+   strength:"全图感知玩家位置，无法躲藏；距离越远越快（最大 3.0 m/s），离玩家越近越慢，最近时仅 0.4 m/s；猎杀优先锁定最近玩家；通灵盒会以沉重呼吸回应。",
    weakness:"贴近玩家后骤降到 0.4 m/s，比慢走还慢。",
-   tell:"猎杀直奔你、从不绕路不跟丢；贴脸后侧向慢走即可拖过。"},
+   tell:"猎杀直奔你、贴脸却极慢；通灵盒沉重呼吸，即雾影。贴脸后侧向慢走即可拖过。"},
   {id:"thaye", en:"Thaye", cn:"刹耶", ev:["orb","writing","dots"], ts:75, ss:2.75, traits:["aging"],
    t:"75%（年轻）→ 15%（年老）", s:"2.75 m/s（年轻）→ 1.0 m/s（年老）",
-   strength:"年轻态又快又凶（2.75 m/s、阈值 75%）；有玩家在附近会持续「变老」，速度与阈值随之下降（最低 1.0 m/s / 15%）。",
+   strength:"开局极快（约 2.75 m/s）、阈值 75%；随时间「变老」逐渐减速、互动变少，最终降至约 1.0 m/s、阈值 15%；猎杀时间会缩短约 20%。",
    weakness:"变老后明显变慢变弱。",
    tell:"开局极快、越拖越慢，阈值从 75% 一路降到 15%——纵向变化即刹耶。"},
   {id:"obambo", en:"Obambo", cn:"奥班博", ev:["writing","uv","dots"], ts:65, ss:3.2, traits:["state2min"],
-   t:"10%（平静态）/ 65%（狂暴态）", s:"约 1.445 m/s（平静）/ 1.955 m/s（狂暴，视线约 3.2 m/s）",
-   strength:"开门 1 分钟后进入狂暴，之后每 2 分钟切换一次状态（猎杀中也切）；狂暴态更快、阈值 65%。",
-   weakness:"平静态只在 10% 理智以下猎杀，且更慢更易追踪。",
-   tell:"速度按节律突变——狂暴期龟缩、平静期干活。与界灵同证据，靠「周期性突变 vs 随投掷递减」区分。"},
-  {id:"dayan", en:"Dayan", cn:"达彦", ev:["emf","orb","box"], ts:65, ss:2.25, traits:["movespeed"],
-   t:"65%（10m 内移动）/ 45%（10m 内静止）/ 50%（无人）", s:"1.2 m/s（近处静止）/ 2.25 m/s（近处移动）/ 1.7 m/s",
-   strength:"10 米内最近玩家移动时提速至 2.25 m/s、阈值升至 65%；玩家静止时仅 1.2 m/s、阈值 45%。",
+   t:"10%（冷静态）/ 65%（激怒态）", s:"冷静态约 1.445 / 激怒态约 1.996，视野约 3.23 m/s",
+   strength:"开门 60 秒后进入激怒；之后每 2 分钟在冷静/激怒间切换（猎杀中也切）；冷静态高互动不猎杀、激怒态低互动猎杀频繁且更快；激怒态猎杀时长缩短 20%；被圣木/十字架压制可转回冷静。",
+   weakness:"冷静态只在 10% 理智以下猎杀，且更慢更易追踪。",
+   tell:"速度与互动按两分钟节律突变（激怒期龟缩、冷静期干活），即奥班博。"},
+  {id:"dayan", en:"Dayan", cn:"达彦", ev:["emf","orb","box"], ts:60, ss:2.25, traits:["movespeed"],
+   t:"50%（基础）/ 60%（10m 内玩家移动时）", s:"1.2 m/s（静止）/ 2.25 m/s（移动）/ 1.7 m/s（基础）",
+   strength:"10 米内最近玩家移动时加速至 2.25 m/s、阈值升至 60%；玩家静止则降至 1.2 m/s、阈值 50%；模型固定为女性。",
    weakness:"10 米内玩家静止不动时极慢。",
-   tell:"猎杀中近处玩家跑它就快、站住它就慢——全员冻结即可拖慢它。多人局一人慌跑全队遭殃。"},
-  {id:"gallu", en:"Gallu", cn:"加鲁", ev:["emf","uv","box"], ts:60, ss:3.2, traits:["gearrage"],
-   t:"50%（常态）/ 60%（暴怒）/ 40%（虚弱）", s:"1.7 m/s（常态）/ 1.955 m/s（暴怒，视线约 3.2 m/s）/ 1.36 m/s（虚弱）",
-   strength:"用防护装备（熏香/十字架/盐）会激怒它进入暴怒态、削弱防护效果；暴怒态踩盐不留脚印；狂暴结束猎杀后转入虚弱态。",
+   tell:"猎杀中近处玩家跑它就快、站住它就慢；通灵盒回应为女性声音，即达彦。多人局一人慌跑全队遭殃。"},
+  {id:"gallu", en:"Gallu", cn:"加鲁", ev:["emf","uv","box"], ts:60, ss:3.2, traits:["gearrage","hideevidence"],
+   t:"60%（暴怒）/ 40%（虚弱）", s:"1.36 / 1.96 / 1.996 m/s（快-慢循环）",
+   strength:"激怒状态下踩盐/触发十字架会【藏起一个证据】一段时间（十字架会被消耗约 2 米）；暴怒时踩盐不留印；狂暴结束猎杀后转虚弱；攻击状态无法穿透门框（卡脚），但会强制冲刺；呈快-慢循环。",
    weakness:"虚弱态变慢、更吃防护。",
-   tell:"对防护装备反应异常（越用越凶）；暴怒态更快且踩盐无印。顶住前期爆发、拖到它力竭。"},
+   tell:"用防护装备后某个证据消失、暴怒时卡门脚，即加鲁。顶住前期爆发、拖到它力竭。"},
   {id:"kormos", en:"Kormos", cn:"盲灵", ev:["orb","box","uv"], ts:70, ss:3.7, traits:["blindhear"],
-   t:"50%（常态）/ 70%（在其房间内冲刺时）", s:"1.7 m/s；循脚步声约 2.2 m/s，叠加视线可达约 3.7 m/s",
-   strength:"完全失明（无视线可断），靠声音远距离侦测（尤其冲刺，可闻 30 米）；房间内有人冲刺会提高阈值。",
+   t:"50%（常态）/ 70%（在其房间内冲刺时）", s:"1.7 m/s；循脚步声约 2.2 m/s，视野叠加可达约 3.7 m/s",
+   strength:"仅通过声音、电器、走动声锁定玩家（扔/踢东西、转角不会锁定）；二楼格挡会加速追逐；冲刺猎杀阈值提至 70%；检测距离：蹲走 10 米、站走 15 米、冲刺 30 米。",
    weakness:"静止不动、保持安静很难被发现。",
-   tell:"断视线对它无效；站住不动它就找不到你，闭麦慢走、拉大距离即可。"},
+   tell:"闭麦、蹲走、站住不动它就找不到你；冲刺会被远距离锁定，即盲灵。"},
   {id:"aswang", en:"Aswang", cn:"阿斯旺", ev:["dots","freezing","writing"], ts:50, ss:2.53, traits:["hidestop"],
    t:"50% 平均理智", s:"1.53 m/s 起步 → 约 8.7 秒加速到约 2.53 m/s",
-   strength:"视线内加速全游戏最快（约 8.7 秒加到 2.53 m/s）；若追到躲进「正式藏身点」（衣柜/储物柜）的玩家，猎杀立即结束。",
-   weakness:"初始速度低于常规。",
-   tell:"起步慢却异常快速提速；躲进衣柜会直接叫停猎杀——藏身点 = 暂停键。"},
+   strength:"视野内加速累积极快（全速仅需约 17.33 秒，多数鬼约 26 秒）；追击时会花更长时间寻找目标；无法杀死躲在官方藏身点（衣柜/储物柜）的玩家。",
+   weakness:"起步速度略低于常规。",
+   tell:"起步慢却极快提速；躲进官方藏身点能叫停它（藏身点=暂停键），即阿斯旺。"},
   {id:"deildegast", en:"Deildegast", cn:"界灵", ev:["emf","writing","dots"], ts:50, ss:3.0, traits:["throwslow"],
-   t:"50% 平均理智", s:"3.0 m/s 起步；每移动 1 个不同物品 -0.1 m/s，最低 0.4 m/s（无视线加速）",
+   t:"50% 平均理智", s:"3.0 m/s 起步；每移动 1 个不同物品 -0.1 m/s，最低 0.4 m/s（无视野加速）",
    strength:"每次猎杀都以 3.0 m/s 高速开局，是全游戏顶级猎杀速度之一。",
    weakness:"累计移动 26 个物品后速度衰减到 0.4 m/s（近乎爬行）；死去的队友也能帮忙移动物品。",
-   tell:"首猎 3.0 极快且不因视线加速；刻意在路线上留物「喂」它，扔满 26 个威胁归零。与奥班博同证据，靠行为区分。"}
+   tell:"首猎 3.0 极快且不因视野加速；刻意在路线上留物「喂」它，扔满 26 个威胁归零。与奥班博同证据，靠行为区分。"}
 ];
 
 /* ================= 渲染 ================= */
@@ -496,7 +426,6 @@ function speedLabel(ss){
   if(ss <= 2.8) return "快";
   return "极快";
 }
-
 function evChips(ev, forced){
   let html = ev.map(k=>{
     const e = EVIDENCE[k];
@@ -508,19 +437,16 @@ function evChips(ev, forced){
   }
   return html;
 }
-
 function traitTags(traits){
   if(!traits || !traits.length) return "";
   return `<div class="trait-tags">${traits.map(t=>`<span class="trait-tag">${TRAITS[t]}</span>`).join("")}</div>`;
 }
-
 function thresholdColor(ts){
   if(ts == null) return "mid";
   if(ts <= 40) return "low";
   if(ts <= 55) return "mid";
   return "";
 }
-
 function card(g){
   const sc = speedClass(g.ss);
   const tc = thresholdColor(g.ts);
@@ -543,10 +469,8 @@ function card(g){
     <div class="block tell${insane ? ' hl' : ''}"><div class="k">🔎 ${insane ? '行为判据 · 疯狂主判据' : '判别技巧'}</div><div class="txt">${g.tell}</div></div>
   </article>`;
 }
-
 function render(){
   let list = GHOSTS.slice();
-
   if(query){
     const q = query.toLowerCase();
     list = list.filter(g => g.cn.includes(q) || g.en.toLowerCase().includes(q));
@@ -557,7 +481,6 @@ function render(){
   if(selectedTraits.size){
     list = list.filter(g => [...selectedTraits].every(t => (g.traits||[]).includes(t)));
   }
-
   if(sortMode === "name"){
     list.sort((a,b)=>a.en.localeCompare(b.en));
   } else if(sortMode === "threshold"){
@@ -565,7 +488,6 @@ function render(){
   } else if(sortMode === "speed"){
     list.sort((a,b)=>(b.ss ?? -1)-(a.ss ?? -1));
   }
-
   if(list.length === 0){
     grid.innerHTML = `<div class="empty">😱 没有匹配的鬼魂，换个筛选条件试试。</div>`;
   } else {
@@ -573,7 +495,6 @@ function render(){
   }
   countWrap.innerHTML = `候选 <b>${list.length}</b> 只`;
 }
-
 function renderLegend(){
   legendEl.innerHTML = EV_ORDER.map(k=>{
     const e = EVIDENCE[k];
@@ -593,7 +514,6 @@ legendEl.addEventListener("click", e=>{
   renderLegend();
   render();
 });
-
 function renderTraits(){
   traitBarEl.innerHTML = Object.keys(TRAITS).map(k=>
     `<span class="trait-chip ${selectedTraits.has(k)?'on':''}" data-trait="${k}">${TRAITS[k]}</span>`
@@ -607,7 +527,6 @@ traitBarEl.addEventListener("click", e=>{
   renderTraits();
   render();
 });
-
 document.getElementById("search").addEventListener("input", e=>{
   query = e.target.value.trim();
   render();
@@ -627,7 +546,6 @@ document.getElementById("reset").addEventListener("click", ()=>{
   renderTraits();
   render();
 });
-
 function renderDifficulty(){
   diffBarEl.innerHTML = `<span class="lbl">难度</span>` + DIFFICULTIES.map(d=>
     `<span class="diff-chip ${d.id===difficulty?'on':''}" data-diff="${d.id}">${d.label}<small>·${d.ev}证据</small></span>`
@@ -652,7 +570,6 @@ diffBarEl.addEventListener("click", e=>{
   renderLegend();
   render();
 });
-
 renderDifficulty();
 renderLegend();
 renderTraits();

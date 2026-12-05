@@ -37,6 +37,16 @@
   .intro p{color:var(--muted);font-size:14px}
   .intro p + p{margin-top:8px}
   .intro code{background:var(--bg2);padding:1px 7px;border-radius:6px;font-size:13px;color:var(--accent)}
+  .speedguide{margin:0 0 18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+  .speedguide-h{font-size:14px;font-weight:700;color:var(--text);margin-bottom:10px}
+  .speedguide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+  .sg-item{display:flex;flex-direction:column;gap:3px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .sg-item b{font-size:12.5px}
+  .sg-item span{font-size:12px;color:var(--muted);line-height:1.55}
+  .sg-slow{color:#0b6f96}
+  .sg-normal{color:#17803d}
+  .sg-fast{color:#a06a00}
+  .sg-extreme{color:#c4283a}
   .legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
   .legend .ev{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;font-size:13px;color:var(--text);cursor:pointer;user-select:none;transition:.15s}
   .legend .ev:hover{border-color:var(--accent);transform:translateY(-1px)}
@@ -179,6 +189,16 @@
     <h2>怎么用这份攻略</h2>
     <p>每只鬼魂都有固定的 <b>3 项证据</b>（拟魂除外，它额外必出灵球）、一个<b>猎杀理智阈值</b>、一段<b>移动速度</b>以及独有的<b>特性 / 弱点</b>。在游戏中先确认证据锁定鬼魂；遇到「证据不足 / 无证据」时，则靠下方的「行为特征」与「判别技巧」来识别。</p>
     <p>上方可切换<b>难度</b>、<b>模型性别</b>，按<b>证据</b>排除鬼魂（被排除的鬼会直接隐藏）；输入名字可搜索。表格最后一列是每只鬼<b>专属的 3 项证据</b>（括号标注「必给」= 噩梦难度强制证据）。<b>女妖、达彦固定为女性模型</b>——看到男鬼可直接排除这两只。</p>
+  </section>
+
+  <section class="speedguide">
+    <div class="speedguide-h">🧭 速度分级（常速基准 1.7 m/s，多数鬼有视野加速）</div>
+    <div class="speedguide-grid">
+      <div class="sg-item"><b class="sg-slow">慢速 1.0–1.4 m/s</b><span>达彦（10 m 内不动 1.2）、亡魂（无目标 1.0）、寒魔（暖房 1.4）、界灵（可降至 0.4）</span></div>
+      <div class="sg-item"><b class="sg-normal">常速 ≈1.7 m/s</b><span>怨灵、梦魇、暗影等多数鬼；视野加速约 13 秒内逐步提速（封顶约 2.8）</span></div>
+      <div class="sg-item"><b class="sg-fast">快速 2.0–2.7 m/s</b><span>雷魂（带电设备 2.5）、寒魔（寒房 2.7）、孪魂（分身 1.9）</span></div>
+      <div class="sg-item"><b class="sg-extreme">极速 / 变速 2.5–3.71 m/s</b><span>魔洛伊（低理智 3.71）、亡魂（追人 3.0）、雾影（远 3.0 / 近 0.4）、奥班博·加鲁（暴怒 3.23）</span></div>
+    </div>
   </section>
 
   <section class="diff-bar" id="diffBar"></section>
@@ -340,7 +360,7 @@ const GHOSTS = [
    weakness:"怕火，会优先吹灭火焰。",
    tell:"蜡烛被狂吹、第 3 根灭后立即猎杀，即怨灵。"},
   {id:"twins", en:"The Twins", cn:"孪魂", ev:["emf","box","freezing"], ts:50, ss:2.8, traits:["twins"],
-   t:"50% 平均理智", s:"1.53 m/s（本体处）或 1.87 m/s（远处互动处）→ 视野约 2.8 m/s",
+   t:"50% 平均理智", s:"1.53 m/s（本体）/ 1.9 m/s（分身）→ 视野约 2.8 m/s",
    strength:"主鬼互动会带动副鬼一起互动，因此会两地同时互动（两个运动传感器同时触发）；猎杀时也会传送（主鬼传向副鬼位置）。猎杀顺序：主魂先检查范围内十字架，再传送到副魂位置开猎——所以十字架放主魂位置有效、副魂位置无效。副鬼移速比常速高 10%、主鬼低 10%；副鬼没有正常鬼特性（挡不住十字架、不影响区域温度、无法回应通灵盒）。",
    weakness:"猎杀速度忽快忽慢，可被察觉区分。",
    tell:"两地同时互动、猎杀地点与感应地点不符，即孪魂。"},

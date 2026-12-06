@@ -261,7 +261,7 @@ const TABLE_EV = ["emf","box","orb","dots","freezing","uv","writing"];
 const TRAITS = {
   earlyhunt:"70–80%即可猎杀", smudge60:"熏香仅60秒", bigcross:"十字架范围+50%", smudge180:"熏香180秒",
   nohuntroom:"同房不猎杀", hidestop:"藏身即停猎", knowsall:"永远知位", heavybreath:"通灵盒重呼吸",
-  gearrage:"装备激怒", blindhear:"失明听声", candlehunt:"吹蜡烛猎杀", talkhunt:"说话80%猎杀",
+  gearrage:"盐/装备切状态", blindhear:"失明听声", candlehunt:"吹蜡烛猎杀", talkhunt:"说话80%猎杀",
   revspeed:"慢游荡→高速", tempospeed:"温度变速", elecboost:"电器旁加速", jinnrush:"电闸远距冲刺",
   aging:"越拖越慢", state2min:"每2分钟变速", movespeed:"动快静慢", throwslow:"越扔越慢",
   nosalt:"踩盐无脚印", teleport:"传送留EMF", photovanish:"拍照消失", slowblink:"闪烁间隔长（几乎隐身）",
@@ -269,7 +269,7 @@ const TRAITS = {
   neverbreaker:"永不关电闸", neverlight:"永不自己开灯", doublefixdoor:"匀速关门/动大门", doorslam:"理智流失翻倍",
   nosmoke:"无烟雾显形", coldbreath:"断电吐寒气", cameraonly:"投影仅摄像头", nochange:"不换鬼房",
   quietsteps:"脚步仅12米", heartbeat:"心跳大于脚步", twins:"远近同时互动", sixfinger:"六指手印",
-  shapeshift:"猎杀换模型", fakorb:"假灵球", curse:"诅咒双倍理智", hideevidence:"激怒藏证据"
+  shapeshift:"猎杀换模型", fakorb:"假灵球", curse:"诅咒双倍理智", hideevidence:"暴怒藏证据"
 };
 
 /* ================= 鬼魂数据 ================= */
@@ -405,10 +405,10 @@ const GHOSTS = [
    weakness:"10 米内玩家静止不动时极慢。",
    tell:"近处玩家跑它就快、站住就慢；通灵盒为女声，即达彦。"},
   {id:"gallu", en:"Gallu", cn:"加鲁", ev:["emf","uv","box"], ts:60, ss:3.2, traits:["gearrage","hideevidence"],
-   t:"普通 50% / 愤怒 60% / 虚弱 40%", s:"1.36 / 1.96 / 1.996 m/s（快-慢循环）",
-   strength:"愤怒时无法踩盐：踩过一个后愤怒状态不踩第二个。非猎杀时踩盐/啃十字架会藏起一个证据一段时间、并使十字架范围 -1 米；状态影响十字架范围：普通标准、愤怒 -2 米、虚弱 +1 米。熏香致盲：暴怒 4 秒、虚弱 5 秒；状态无法叠加。",
-   weakness:"虚弱态变慢、更吃防护。",
-   tell:"踩过一盐后不踩第二个、用防护后某个证据消失，即加鲁。"},
+   t:"普通 50% / 暴怒 60% / 虚弱 40%", s:"普通 1.7 / 暴怒 1.96 / 虚弱 1.36 m/s（均为基础移速，仍可叠加视野加速）",
+   strength:"盐、圣木、十字架会切换它的三种状态并循环：普通 → 暴怒 → 虚弱 → 普通。普通态可踩盐（踩盐约 2 秒后转入暴怒）；暴怒态 60% 就猎杀、移速 1.96 m/s、不踩盐、圣木效果缩短，并且只要处于暴怒就持续隐藏 1 个证据；虚弱态 40% 才猎杀、移速 1.36 m/s、防御道具效果增强，用防御道具约 3 秒后转回普通。",
+   weakness:"暴怒状态必须经历一次猎杀（猎杀结束）才会转为虚弱，否则会一直保持暴怒。",
+   tell:"用盐/圣木/十字架后它的状态会切换、暴怒时某个证据会消失且不再踩盐，即加鲁。"},
   {id:"kormos", en:"Kormos", cn:"盲灵", ev:["orb","box","uv"], ts:70, ss:3.7, traits:["blindhear"],
    t:"50%（基础）/ 70%（附近 30 米有玩家奔跑）", s:"1.7 m/s；循声约 2.2 m/s，视野叠加可达约 3.7 m/s",
    strength:"无法看见玩家，只能听见；巡航时撞到玩家会直接杀死。不触发超自然现象（白雾哈气/呼吸、现身追逐）。检测：需同楼层；跑步 30 米、站立行走 15 米、蹲走 10 米；无线电 9 米、电器 7.5 米。",

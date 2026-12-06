@@ -374,7 +374,7 @@ const GHOSTS = [
    strength:"猎杀时变换模型。能力：把地图上现有指纹的剩余有效时间减半，可连续多次触发（指纹可能几秒就消失）。与门等表面交互只有 75% 概率留指纹（普通 100%），踩盐留痕概率也是 75%。约 16.7% 概率出现六指手印（拟魂不会模拟）。",
    weakness:"六指手印、换模型是身份铁证。",
    tell:"六指手印；猎杀中一帧变身；指纹消失异常快，即幻妖。限制证据必给紫外线。"},
-  {id:"mimic", en:"The Mimic", cn:"拟魂", ev:["box","uv","freezing"], ts:null, ss:null, forced:"orb", traits:["fakorb"],
+  {id:"mimic", en:"The Mimic", cn:"拟魂", ev:["box","uv","freezing"], ts:null, ss:null, extraEv:"orb", traits:["fakorb"],
    t:"取决于当前模仿的鬼魂", s:"取决于当前模仿的鬼魂",
    strength:"必定出现灵球（但灵球不是证据，是它的特性）。开门 1 分钟后开始模拟其他鬼，每 30 秒–2 分钟切换模仿对象；猎杀阈值随被模仿的鬼变化。可模仿绝大多数其他鬼的能力，但不能模仿特性（特性不含行为）。若出现 4 个证据且含灵球，必是拟魂。",
    weakness:"假灵球是它唯一固定的破绽。",
@@ -467,13 +467,18 @@ function speedLabel(ss){
   if(ss <= 2.8) return "快";
   return "极快";
 }
-function evPills(ev, forced){
-  let html = ev.map(k=>{
+function evPills(g){
+  let html = g.ev.map(k=>{
     const e = EVIDENCE[k];
     return `<span class="ev-pill" style="color:${e.color};border-color:${e.color}66;background:${e.color}14">${e.label}</span>`;
   }).join("");
-  if(forced){
-    html += `<span class="ev-note">（必给：${EVIDENCE[forced].label}）</span>`;
+  if(g.extraEv){
+    const e = EVIDENCE[g.extraEv];
+    html += `<span class="ev-pill" style="color:${e.color};border-color:${e.color}66;background:${e.color}14">${e.label}（特性）</span>`;
+  }
+  if(g.forced){
+    const fe = EVIDENCE[g.forced];
+    html += `<span class="ev-note">（必给：${fe.label}）</span>`;
   }
   return html;
 }
@@ -497,7 +502,7 @@ function card(g){
       <div class="card-name"><div class="cn">${g.cn}${g.gf?'<span class="gf-tag">♀ 固定女</span>':''}</div><div class="en">${g.en}</div></div>
       <span class="speed-badge ${sc}">${speedLabel(g.ss)}</span>
     </div>
-    <div class="evrow">${evPills(g.ev, g.forced)}</div>
+    <div class="evrow">${evPills(g)}</div>
     ${traitTags(g.traits)}
     <div class="stat thresh"><div class="k">🎯 猎杀阈值</div><div class="v ${tc}">${g.t}</div></div>
     <div class="stat speed"><div class="k">⚡ 移动速度</div><div class="v">${g.s}</div></div>
@@ -527,7 +532,7 @@ function renderTableHtml(list){
       <td class="t-txt">${g.weakness}</td>
       <td><div class="t-sp"><div class="v">${g.s}</div></div></td>
       <td><div class="t-th"><div class="v ${tc}">${g.t}</div></div><div class="t-tags">${tags}</div></td>
-      <td><div class="t-ev">${evPills(g.ev, g.forced)}</div></td>
+      <td><div class="t-ev">${evPills(g)}</div></td>
     </tr>`;
   }).join("");
   return `<table class="ghost-table"><thead>${head}</thead><tbody>${rows}</tbody></table>`;
@@ -539,7 +544,7 @@ function render(){
     list = list.filter(g => g.cn.includes(q) || g.en.toLowerCase().includes(q));
   }
   if(selected.size){
-    list = list.filter(g => [...selected].every(k => g.ev.includes(k)));
+    list = list.filter(g => [...selected].every(k => g.ev.includes(k) || g.extraEv === k));
   }
   if(gender === "male"){
     list = list.filter(g => !g.gf);
